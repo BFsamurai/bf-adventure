@@ -1,0 +1,1784 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>BFアドベンチャー｜作品・キャラクター紹介</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Noto+Sans+JP:wght@500;700;900&family=Noto+Sans+KR:wght@500;700;900&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#ffffff;
+        --bg-alt:#f4f4f0;
+        --card:#ffffff;
+        --ink:#111111;
+        --ink-soft:#3d3d3d;
+        --pink:#ff2e7e;
+        --magenta:#e0218a;
+        --orange:#ff6a00;
+        --yellow:#ffe600;
+        --lime:#7ee000;
+        --cyan:#00b7eb;
+        --violet:#7b2ff7;
+        --red:#ff2e4d;
+        --hard:8px 8px 0 var(--ink);
+        --hard-sm:5px 5px 0 var(--ink);
+        --cut:polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth; scroll-padding-top:140px}
+      body{
+        margin:0;
+        background:var(--bg);
+        color:var(--ink);
+        font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;
+        font-weight:500;
+        line-height:1.75;
+        overflow-x:hidden;
+        overflow-x:clip;
+      }
+      button,[role="button"],select,summary{ min-height:2.25rem; }
+      button:focus-visible,a:focus-visible{outline:3px solid var(--cyan); outline-offset:2px}
+      ::selection{background:var(--yellow); color:var(--ink)}
+
+      .wrap{position:relative; z-index:1; max-width:1140px; margin:0 auto; padding:0 20px 90px}
+
+      /* ---------- hero ---------- */
+      .hero{
+        position:relative; overflow:hidden;
+        margin:16px -20px 0; background:#fff;
+        border:3px solid var(--ink); box-shadow:var(--hard);
+      }
+      .hero-bg{position:absolute; inset:0; z-index:0}
+      .hero-bg img{
+        display:block; width:100%; height:100%;
+        object-fit:cover; object-position:50% 26%;
+      }
+      .hero-bg::after{
+        content:""; position:absolute; inset:0;
+        background:
+          linear-gradient(98deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.87) 42%, rgba(255,255,255,.48) 68%, rgba(255,255,255,.16) 100%),
+          linear-gradient(to top, rgba(255,255,255,.78) 0%, rgba(255,255,255,0) 36%);
+      }
+      .hero-lines{
+        position:absolute; top:0; right:-70px; width:340px; height:150px; pointer-events:none; z-index:1;
+        background:repeating-linear-gradient(-45deg, var(--ink) 0 3px, transparent 3px 16px);
+        opacity:.08; transform:rotate(0deg);
+      }
+      .hero-dots{
+        position:absolute; bottom:6px; left:-56px; width:230px; height:120px; pointer-events:none; z-index:1;
+        background-image:radial-gradient(rgba(17,17,17,.22) 2px, transparent 2.4px);
+        background-size:13px 13px;
+      }
+      .splat{position:absolute; pointer-events:none; z-index:1}
+      .splat.pink{width:190px; top:16px; left:-58px; color:var(--pink); transform:rotate(-14deg); opacity:.9}
+      .splat.cyan{width:130px; bottom:2px; right:-30px; color:var(--cyan); transform:rotate(24deg)}
+      .splat.yellow{width:74px; top:120px; right:12%; color:var(--yellow); transform:rotate(10deg)}
+      @media (max-width:640px){ .splat.pink{width:120px; left:-44px} .splat.cyan{width:88px} .splat.yellow{display:none} }
+      .hero-inner{position:relative; z-index:2; padding:56px 42px 48px}
+      @media (max-width:640px){
+        .hero{margin:10px -20px 0; box-shadow:var(--hard-sm)}
+        .hero-inner{padding:38px 18px 32px}
+        .hero-bg img{object-position:80% 22%}
+        .hero-bg::after{
+          background:
+            linear-gradient(100deg, rgba(255,255,255,.96) 0%, rgba(255,255,255,.9) 52%, rgba(255,255,255,.66) 82%, rgba(255,255,255,.5) 100%),
+            linear-gradient(to top, rgba(255,255,255,.8) 0%, rgba(255,255,255,0) 40%);
+        }
+      }
+      .hero-badge{
+        display:inline-block; background:var(--ink); color:#fff;
+        font-weight:900; font-size:.8rem; letter-spacing:.22em;
+        padding:.5em 1.6em .5em 1.2em; clip-path:var(--cut); transform:rotate(-2deg);
+      }
+      .hero-badge em{font-style:normal; color:var(--yellow)}
+      .hero-en{
+        font-family:"Archivo Black",sans-serif; letter-spacing:.06em;
+        font-size:clamp(.78rem,2.6vw,1.05rem); margin:20px 0 0; color:var(--ink);
+      }
+      .hero-en span{background:var(--yellow); padding:.1em .5em; clip-path:var(--cut); display:inline-block; transform:rotate(-1deg)}
+      .hero h1{
+        font-weight:900; font-size:clamp(2.6rem, 9.5vw, 5.4rem); line-height:1.08;
+        margin:.18em 0 .1em; letter-spacing:.01em; transform:skewX(-4deg);
+        text-shadow:5px 5px 0 rgba(17,17,17,.12);
+      }
+      .hero h1 .c1{color:var(--pink)} .hero h1 .c2{color:var(--orange)}
+      .hero h1 .c3{color:var(--cyan)} .hero h1 .c4{color:var(--lime)} .hero h1 .c5{color:var(--violet)}
+      .hero h1 .kana{white-space:nowrap}
+      .hero h1 .tmp{font-size:.4em; vertical-align:.6em; color:var(--ink)}
+      .slash-bar{
+        height:14px; max-width:520px; margin:20px 0 24px;
+        background:linear-gradient(90deg,
+          var(--pink) 0 22%, var(--orange) 22% 40%, var(--yellow) 40% 58%,
+          var(--lime) 58% 74%, var(--cyan) 74% 88%, var(--violet) 88% 100%);
+        clip-path:polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+        transform:rotate(-.6deg);
+      }
+      .hero .catch{
+        font-size:clamp(1.05rem,3.6vw,1.45rem); font-weight:900; line-height:1.6; max-width:38em;
+      }
+      .hero .catch mark{background:linear-gradient(transparent 62%, var(--yellow) 62%); color:inherit; padding:0 .1em}
+      .hero .sub{color:var(--ink-soft); font-weight:500; max-width:44em; margin:14px 0 0; font-size:.98rem}
+      .caveduck-btn{
+        display:inline-flex; align-items:center; gap:.55em;
+        background:var(--pink); color:#fff; text-decoration:none;
+        font-weight:900; font-size:1.18rem; line-height:1.3; letter-spacing:.04em;
+        border:3px solid var(--ink); box-shadow:8px 8px 0 var(--ink);
+        padding:.8em 1.9em .8em 1.55em; clip-path:polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+        transform:rotate(-1deg);
+        transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+      }
+      .caveduck-btn:hover{transform:translate(-2px,-2px) rotate(-1.6deg); box-shadow:11px 11px 0 var(--ink); background:var(--magenta)}
+      .caveduck-btn:active{transform:translate(2px,2px) rotate(-1deg); box-shadow:2px 2px 0 var(--ink)}
+      .caveduck-btn .cd-arrow{font-size:.85em; line-height:1; font-weight:900}
+      .hero-cta{margin-top:28px}
+      .closing-cta{margin-top:30px; text-align:center}
+      .closing-cta .caveduck-btn{font-size:1.28rem; padding:.9em 2.1em .9em 1.75em}
+      @media (max-width:640px){
+        .caveduck-btn{font-size:1.05rem; padding:.75em 1.5em .75em 1.25em}
+        .closing-cta .caveduck-btn{font-size:1.12rem}
+      }
+      .hero-stats{display:flex; flex-wrap:wrap; gap:14px; margin-top:32px}
+      .stat{
+        background:var(--card); border:3px solid var(--ink); box-shadow:var(--hard-sm);
+        padding:8px 22px 8px 18px; font-weight:900; clip-path:polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+        animation:slamIn .45s cubic-bezier(.16,1.2,.3,1) backwards;
+      }
+      .stat b{font-family:"Archivo Black",sans-serif; font-size:1.3rem; margin-right:.3em; letter-spacing:.02em}
+      .stat:nth-child(1){animation-delay:.05s; transform:rotate(-1deg)} .stat:nth-child(1) b{color:var(--pink)}
+      .stat:nth-child(2){animation-delay:.13s; transform:rotate(.8deg)} .stat:nth-child(2) b{color:var(--orange)}
+      .stat:nth-child(3){animation-delay:.21s; transform:rotate(-.6deg)} .stat:nth-child(3) b{color:var(--cyan)}
+      .stat:nth-child(4){animation-delay:.29s; transform:rotate(1deg)} .stat:nth-child(4) b{color:#5cb800}
+      @keyframes slamIn{from{opacity:0; transform:scale(1.7) rotate(-8deg)}to{opacity:1}}
+
+      .ticker{
+        margin:40px -24px 0; overflow:hidden; white-space:nowrap;
+        background:var(--ink); color:var(--yellow); transform:rotate(-1.4deg) scale(1.03);
+        padding:9px 0; font-weight:900; letter-spacing:.1em; font-size:.92rem;
+        border-top:4px solid var(--pink); border-bottom:4px solid var(--cyan);
+      }
+      .ticker div{display:inline-block; animation:tick 22s linear infinite; padding-right:2em}
+      @keyframes tick{to{transform:translateX(-50%)}}
+
+      /* ---------- top jump nav (title直下) ---------- */
+      .top-nav{
+        position:sticky; top:0; z-index:60;
+        display:flex; flex-wrap:wrap; gap:11px; align-items:center;
+        margin:30px 0 4px; padding:12px 10px 14px 2px;
+        background:var(--bg);
+        border-bottom:3px solid var(--ink);
+        box-shadow:0 8px 0 rgba(17,17,17,.06);
+      }
+      .top-nav .tn-label{
+        flex:0 0 auto; font-family:"Archivo Black",sans-serif; font-size:.72rem; letter-spacing:.26em;
+        background:var(--ink); color:var(--yellow); padding:.55em 1.1em .55em .9em; clip-path:var(--cut);
+        transform:rotate(-1.6deg);
+      }
+      .top-nav a{
+        --nc:var(--yellow); --tc:var(--ink);
+        flex:0 0 auto; display:inline-flex; align-items:center; gap:.5em;
+        background:var(--nc); color:var(--tc); text-decoration:none;
+        font-weight:900; font-size:.92rem; line-height:1.3; letter-spacing:.02em; white-space:nowrap;
+        border:3px solid var(--ink); box-shadow:5px 5px 0 var(--ink);
+        padding:.55em 1.25em .55em 1.05em; clip-path:polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+        transition:transform .15s ease, box-shadow .15s ease;
+      }
+      .top-nav a:hover{transform:translate(-2px,-2px) rotate(-.6deg); box-shadow:8px 8px 0 var(--ink)}
+      .top-nav a:active{transform:translate(2px,2px); box-shadow:2px 2px 0 var(--ink)}
+      .top-nav a .tn-arrow{font-size:.68rem; line-height:1; transform:translateY(1px)}
+      @media (max-width:640px){
+        .top-nav{
+          flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden;
+          margin:24px -20px 0; padding:10px 20px 12px;
+          scrollbar-width:thin; scrollbar-color:var(--ink) transparent;
+          -webkit-overflow-scrolling:touch;
+        }
+        .top-nav::-webkit-scrollbar{height:6px}
+        .top-nav::-webkit-scrollbar-thumb{background:var(--ink)}
+        .top-nav::-webkit-scrollbar-track{background:transparent}
+        .top-nav a{font-size:.88rem}
+      }
+
+      /* ---------- sections ---------- */
+      section{margin-top:88px; position:relative; scroll-margin-top:140px}
+      .group-label{scroll-margin-top:140px}
+      @media (max-width:640px){
+        html{scroll-padding-top:92px}
+        section,.group-label{scroll-margin-top:92px}
+      }
+      .bg-word{
+        position:absolute; top:-44px; right:-8px; z-index:0; pointer-events:none;
+        font-family:"Archivo Black",sans-serif; font-size:clamp(4.2rem,14vw,9.5rem); line-height:1;
+        color:transparent; -webkit-text-stroke:2px rgba(17,17,17,.09); letter-spacing:.02em;
+        transform:rotate(-2deg); user-select:none;
+      }
+      section > *:not(.bg-word){position:relative; z-index:1}
+      .sec-head{
+        display:inline-flex; align-items:center; gap:16px; margin-bottom:10px;
+        background:var(--ink); color:#fff; padding:10px 34px 10px 16px;
+        clip-path:polygon(0 0, 100% 0, calc(100% - 18px) 100%, 0 100%);
+        transform:rotate(-1.2deg); box-shadow:6px 6px 0 rgba(17,17,17,.18);
+      }
+      .sec-no{
+        font-family:"Archivo Black",sans-serif; font-size:1.25rem; color:var(--ink);
+        padding:.05em .5em; transform:skewX(-8deg); line-height:1.3;
+      }
+      .sec-head h2{font-weight:900; font-size:clamp(1.45rem,5vw,2.05rem); margin:0; line-height:1.25; letter-spacing:.04em}
+      .sec-head .en{
+        font-family:"Archivo Black",sans-serif; font-size:.72rem; letter-spacing:.3em;
+        color:var(--yellow); margin-left:2px; white-space:nowrap;
+      }
+      @media (max-width:560px){ .sec-head .en{display:none} }
+      .sec-lead{color:var(--ink-soft); font-weight:500; margin:14px 0 28px; max-width:46em}
+      .sec-lead b{color:var(--ink)}
+
+      /* reveal on scroll : diagonal slide-in */
+      .reveal{opacity:0; transform:translate(-46px,18px) skewX(-3deg); transition:opacity .38s ease, transform .45s cubic-bezier(.16,1,.3,1)}
+      .reveal.in{opacity:1; transform:none}
+
+      /* ---------- world / rules ---------- */
+      .grid{display:grid; gap:20px}
+      .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+      .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+      @media (max-width:820px){ .grid.cols-3,.grid.cols-2{grid-template-columns:1fr} }
+      .panel{
+        background:var(--card); border:3px solid var(--ink); box-shadow:var(--hard);
+        padding:26px 24px 22px; position:relative; overflow:hidden;
+        transition:transform .16s ease, box-shadow .16s ease;
+      }
+      .panel:hover{transform:translate(-3px,-3px); box-shadow:12px 12px 0 var(--ac,var(--pink))}
+      .panel::before{
+        content:""; position:absolute; top:0; left:0; right:0; height:12px; background:var(--ac,var(--pink));
+        clip-path:polygon(0 0, 100% 0, 100% 35%, 0 100%);
+      }
+      .panel::after{
+        content:""; position:absolute; top:0; bottom:0; width:60px; left:-90px; transform:skewX(-20deg);
+        background:linear-gradient(90deg, transparent, rgba(17,17,17,.07), transparent);
+        transition:left .45s ease; pointer-events:none;
+      }
+      .panel:hover::after{left:calc(100% + 30px)}
+      .panel h3{font-weight:900; font-size:1.2rem; margin:14px 0 8px; letter-spacing:.02em}
+      .panel p{margin:0; color:var(--ink-soft); font-weight:500; font-size:.95rem}
+      .panel.dark{background:#1d1d24; color:#fff}
+      .panel.dark p{color:#cfcfd8}
+      .panel.dark h3{color:#fff}
+      .panel .big-emoji{
+        display:inline-grid; place-items:center; width:56px; height:56px; font-size:1.65rem; line-height:1;
+        background:var(--ink); clip-path:polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+      }
+      .rule-list{list-style:none; margin:16px 0 0; padding:0; display:grid; gap:10px}
+      .rule-list li{
+        background:var(--bg-alt); border-left:8px solid var(--ac,var(--pink));
+        padding:11px 16px; font-weight:500; font-size:.94rem;
+      }
+      .rule-list li b{font-weight:900; background:linear-gradient(transparent 64%, var(--yellow) 64%); padding:0 .1em}
+      .gauge-duo{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px}
+      @media (max-width:560px){ .gauge-duo{grid-template-columns:1fr} }
+      .gauge{
+        border:3px solid var(--ink); box-shadow:5px 5px 0 var(--ink); background:#fff;
+        padding:12px 14px 11px; clip-path:polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+      }
+      .gauge .g-top{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap}
+      .gauge .g-name{
+        font-family:"Archivo Black",sans-serif; font-size:1.15rem; line-height:1; color:#fff;
+        background:var(--gc,var(--pink)); border:2px solid var(--ink); padding:.18em .55em .22em;
+      }
+      .gauge .g-zero{font-weight:900; font-size:.95rem}
+      .gauge .g-arrow{font-weight:900; color:var(--ink-soft); font-size:.85rem}
+      .gauge .g-result{font-weight:900; font-size:1.5rem; line-height:1.15; color:var(--gc,var(--pink)); letter-spacing:.04em}
+      .gauge p{margin:4px 0 0 !important; font-size:.85rem !important}
+      .stars{color:#e6b800; letter-spacing:.18em; font-size:1.05rem; margin-top:10px !important}
+
+      /* ---------- cities ---------- */
+      .cities{display:grid; grid-template-columns:repeat(auto-fill,minmax(215px,1fr)); gap:20px}
+      .city{
+        background:var(--card); border:3px solid var(--ink); padding:20px 18px 18px;
+        box-shadow:var(--hard-sm); position:relative; overflow:hidden;
+        transition:transform .16s ease, box-shadow .16s ease, background .16s ease, color .16s ease;
+      }
+      .city::after{
+        content:""; position:absolute; top:0; bottom:0; width:54px; left:-84px; transform:skewX(-20deg);
+        background:linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+        transition:left .4s ease; pointer-events:none;
+      }
+      .city:hover{transform:translate(-3px,-3px); box-shadow:9px 9px 0 var(--ac,var(--cyan)); background:var(--ink); color:#fff}
+      .city:hover::after{left:calc(100% + 30px)}
+      .city:hover p{color:#d8d8d8}
+      .city:hover .leader small{color:#bdbdbd}
+      .city .badge-emoji{
+        display:inline-grid; place-items:center; width:52px; height:52px; font-size:1.55rem; line-height:1;
+        background:var(--ac,var(--cyan)); clip-path:polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+      }
+      .city h3{font-weight:900; margin:10px 0 2px; font-size:1.1rem; letter-spacing:.02em}
+      .city .leader{font-weight:900; font-size:.92rem}
+      .city .leader small{color:var(--ink-soft); font-weight:700}
+      .city p{margin:6px 0 0; font-size:.86rem; color:var(--ink-soft); font-weight:500}
+      .city .route{
+        position:absolute; top:14px; right:14px; font-family:"Archivo Black",sans-serif;
+        font-size:.68rem; color:var(--ink); letter-spacing:.06em;
+        background:var(--ac,var(--cyan)); padding:.3em .9em .3em .7em; clip-path:var(--cut);
+      }
+      /* ---------- world map illustration ---------- */
+      .map-figure{
+        margin:0 0 30px; background:var(--card); border:3px solid var(--ink);
+        box-shadow:var(--hard); padding:12px; position:relative;
+        transform:rotate(-.5deg);
+        transition:transform .16s ease, box-shadow .16s ease;
+      }
+      .map-figure:hover{transform:rotate(0deg) translate(-3px,-3px); box-shadow:12px 12px 0 var(--cyan)}
+      .map-figure img{display:block; width:100%; height:auto; border:3px solid var(--ink)}
+      .map-figure figcaption{
+        display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+        padding:12px 4px 2px; font-weight:900; font-size:.95rem; letter-spacing:.03em;
+      }
+      .map-figure .map-tag{
+        font-family:"Archivo Black",sans-serif; font-size:.66rem; letter-spacing:.24em;
+        background:var(--ink); color:var(--yellow); padding:.45em 1.1em .45em .9em; clip-path:var(--cut);
+        transform:rotate(-1.5deg);
+      }
+      .map-figure figcaption small{color:var(--ink-soft); font-weight:500; font-size:.84rem}
+      @media (max-width:640px){ .map-figure{padding:8px; box-shadow:var(--hard-sm)} }
+
+      /* ---------- key visual & stills ---------- */
+      .kv-figure{
+        margin:36px 0 4px; background:var(--card); border:3px solid var(--ink);
+        box-shadow:var(--hard); padding:12px; position:relative;
+        transform:rotate(.4deg);
+        transition:transform .16s ease, box-shadow .16s ease;
+      }
+      .kv-figure:hover{transform:rotate(0deg) translate(-3px,-3px); box-shadow:12px 12px 0 var(--pink)}
+      .kv-figure img{display:block; width:100%; height:auto; border:3px solid var(--ink)}
+      .kv-figure figcaption{
+        display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+        padding:12px 4px 2px; font-weight:900; font-size:.95rem; letter-spacing:.03em;
+      }
+      .kv-figure .kv-tag{
+        font-family:"Archivo Black",sans-serif; font-size:.66rem; letter-spacing:.24em;
+        background:var(--ink); color:var(--yellow); padding:.45em 1.1em .45em .9em; clip-path:var(--cut);
+        transform:rotate(-1.5deg);
+      }
+      .kv-figure figcaption small{color:var(--ink-soft); font-weight:500; font-size:.84rem}
+      .still-figure{
+        margin:26px 0 6px; background:var(--card); border:3px solid var(--ink);
+        box-shadow:var(--hard); padding:12px; position:relative;
+        transform:rotate(-.4deg);
+        transition:transform .16s ease, box-shadow .16s ease;
+      }
+      .still-figure:hover{transform:rotate(0deg) translate(-3px,-3px); box-shadow:12px 12px 0 var(--orange)}
+      .still-figure img{display:block; width:100%; height:auto; border:3px solid var(--ink)}
+      .still-figure figcaption{
+        display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+        padding:12px 4px 2px; font-weight:900; font-size:.95rem; letter-spacing:.03em;
+      }
+      .still-figure .kv-tag{
+        font-family:"Archivo Black",sans-serif; font-size:.66rem; letter-spacing:.24em;
+        background:var(--ink); color:var(--yellow); padding:.45em 1.1em .45em .9em; clip-path:var(--cut);
+        transform:rotate(-1.5deg);
+      }
+      .still-figure figcaption small{color:var(--ink-soft); font-weight:500; font-size:.84rem}
+      @media (max-width:640px){
+        .kv-figure,.still-figure{padding:8px; box-shadow:var(--hard-sm)}
+      }
+      .panel-img{
+        display:block; width:100%; height:auto; border:3px solid var(--ink);
+        box-shadow:5px 5px 0 var(--ink); margin:8px 0 14px;
+      }
+      /* section key visual : full-width framed still above the card grid */
+      .play-kv{margin:0 0 30px; transform:rotate(-.4deg)}
+      .play-kv:hover{box-shadow:12px 12px 0 var(--yellow)}
+
+      .landmarks{display:flex; flex-wrap:wrap; gap:12px; margin-top:22px}
+      .landmarks span{
+        background:var(--bg-alt); border:2px solid var(--ink); box-shadow:4px 4px 0 var(--ink);
+        padding:.4em 1.1em .4em .9em; font-weight:700; font-size:.88rem; clip-path:polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+      }
+
+      /* ---------- character filter ---------- */
+      .filters{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:30px}
+      .filters button{
+        font-family:inherit; font-weight:900; font-size:.92rem; cursor:pointer;
+        background:#ececea; color:var(--ink); border:0;
+        padding:.55em 1.5em .55em 1.2em; clip-path:var(--cut);
+        transition:background .15s ease, color .15s ease, transform .15s ease;
+      }
+      .filters button:hover{transform:translateY(-2px) rotate(-1deg); background:#dcdcd6}
+      .filters button.on{background:var(--ink); color:var(--yellow); transform:rotate(-1.2deg)}
+
+      .chars{display:grid; grid-template-columns:repeat(auto-fill,minmax(258px,1fr)); gap:22px}
+      .chara{
+        --ac:var(--pink);
+        background:var(--card); border:3px solid var(--ink); box-shadow:8px 8px 0 var(--ac);
+        padding:24px 20px 20px; position:relative; overflow:hidden;
+        transition:transform .16s ease, box-shadow .16s ease;
+      }
+      .chara:hover{transform:translate(-3px,-3px); box-shadow:13px 13px 0 var(--ink)}
+      .chara.hide{display:none}
+      .chara::before{
+        content:""; position:absolute; top:0; right:0; width:86px; height:86px;
+        background-image:radial-gradient(color-mix(in srgb, var(--ac) 55%, transparent) 2px, transparent 2.4px);
+        background-size:11px 11px; pointer-events:none;
+      }
+      .chara::after{
+        content:""; position:absolute; top:0; bottom:0; width:60px; left:-90px; transform:skewX(-20deg);
+        background:linear-gradient(90deg, transparent, color-mix(in srgb, var(--ac) 28%, transparent), transparent);
+        transition:left .45s ease; pointer-events:none;
+      }
+      .chara:hover::after{left:calc(100% + 30px)}
+      /* portrait frame : replace assets/portraits/<ruby>.jpg to swap in a portrait */
+      .chara .portrait{
+        position:relative; aspect-ratio:3/4; overflow:hidden;
+        border:3px solid var(--ink); box-shadow:6px 6px 0 var(--ac);
+        clip-path:polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+        margin:-2px 0 16px; background:#fff;
+      }
+      .chara .portrait-ph{
+        position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;
+        background-color:color-mix(in srgb, var(--ac) 14%, #ffffff);
+        background-image:radial-gradient(color-mix(in srgb, var(--ac) 42%, transparent) 2px, transparent 2.5px);
+        background-size:14px 14px;
+      }
+      .chara .ph-initial{font-weight:900; font-size:4.4rem; line-height:1; color:var(--ink); opacity:.16; letter-spacing:.04em}
+      .chara .ph-ruby{
+        font-family:"Archivo Black",sans-serif; font-size:1.05rem; letter-spacing:.16em; text-align:center;
+        color:color-mix(in srgb, var(--ac) 72%, var(--ink)); transform:rotate(-3deg); max-width:92%; overflow-wrap:anywhere;
+      }
+      .chara .ph-noimage{
+        font-family:"Archivo Black",sans-serif; font-size:.7rem; letter-spacing:.26em;
+        background:var(--ink); color:var(--yellow); padding:.5em 1.1em .5em .9em;
+        clip-path:polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%); transform:rotate(-2deg);
+      }
+      .chara .portrait-img{
+        position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top center; display:block;
+        transition:transform .3s cubic-bezier(.16,1,.3,1);
+      }
+      .chara:hover .portrait-img{transform:scale(1.045) rotate(-.5deg)}
+      /* hover swap portrait : <slug>-hover.jpg が上にフェードインする */
+      .chara .portrait-hover-img{opacity:0; transition:opacity .25s ease, transform .3s cubic-bezier(.16,1,.3,1); pointer-events:none}
+      .chara .portrait.has-hover{cursor:pointer}
+      .chara:hover .portrait-hover-img, .chara.tap-on .portrait-hover-img{opacity:1}
+      .chara .portrait-band{
+        position:absolute; left:0; right:0; bottom:0; z-index:2;
+        display:flex; justify-content:space-between; align-items:center; gap:8px;
+        background:var(--ac); border-top:3px solid var(--ink);
+        padding:6px 12px 8px; font-family:"Archivo Black",sans-serif; font-size:.64rem; letter-spacing:.22em; color:var(--ink);
+        clip-path:polygon(0 26%, 100% 0, 100% 100%, 0 100%);
+      }
+      /* mystery portrait : dark placeholder with one big pop "?" */
+      .chara.mystery .portrait{background:#101014; box-shadow:6px 6px 0 #2b2b33}
+      .chara.mystery .mystery-ph{
+        position:absolute; inset:0;
+        display:flex; align-items:center; justify-content:center;
+        background:#101014;
+      }
+      .chara.mystery .m-question{
+        font-family:"Archivo Black","Noto Sans JP",sans-serif; font-weight:900;
+        font-size:7rem; line-height:1; color:var(--yellow);
+        -webkit-text-stroke:3px var(--ink);
+        text-shadow:7px 7px 0 var(--pink);
+        transform:rotate(-5deg); user-select:none;
+      }
+      .chara .quote .qname{
+        display:inline-block; background:var(--ink); color:#fff; font-size:.72rem; font-weight:900;
+        padding:.12em .7em .12em .55em; margin-right:.55em;
+        clip-path:polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
+      }
+      .chara h3{font-weight:900; font-size:1.32rem; margin:0; line-height:1.3; letter-spacing:.02em}
+      .chara h3 small{font-family:"Archivo Black",sans-serif; font-size:.68rem; color:var(--ink-soft); font-weight:400; margin-left:.5em; letter-spacing:.14em}
+      .chara .title{
+        color:var(--ink); font-weight:900; font-size:.92rem; margin:4px 0 0;
+        display:inline-block; background:linear-gradient(transparent 66%, var(--ac) 66%); padding:0 .15em;
+      }
+      .chara .meta{display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 10px}
+      .chara .meta span{
+        font-size:.74rem; font-weight:700; background:var(--bg-alt); border:2px solid var(--ink);
+        padding:.15em .8em .15em .65em; clip-path:polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+      }
+      .chara .meta span.star{background:var(--ink); color:var(--ac); border-color:var(--ink); font-weight:900}
+      .chara p{margin:0; font-size:.9rem; color:var(--ink-soft); font-weight:500}
+      .chara .quote{
+        margin-top:14px; font-weight:700; font-size:.87rem; background:var(--bg-alt);
+        border-left:8px solid var(--ac); padding:9px 13px;
+      }
+      .chara .quote::before{content:"» "; font-weight:900; color:var(--ac)}
+      .group-label{
+        grid-column:1/-1; font-weight:900; font-size:1.3rem; letter-spacing:.05em;
+        margin:18px 0 0; display:flex; align-items:center; gap:14px; color:var(--ink);
+      }
+      .group-label .gl-tag{
+        background:var(--ink); color:#fff; padding:.18em 1.1em .18em .8em; clip-path:var(--cut);
+        transform:rotate(-1.2deg); display:inline-block;
+      }
+      .group-label::after{
+        content:""; flex:1; height:10px;
+        background:repeating-linear-gradient(-45deg, var(--gl,var(--pink)) 0 10px, transparent 10px 20px);
+      }
+      .group-label.hide{display:none}
+
+      /* ---------- shop cast : compact, low-key treatment ---------- */
+      .group-label.subdued{font-size:1.02rem; margin-top:30px}
+      .group-label.subdued::after{height:6px}
+      .chars-compact{
+        grid-column:1/-1; display:grid; gap:12px;
+        grid-template-columns:repeat(auto-fill,minmax(148px,1fr));
+      }
+      .chars-compact.hide{display:none}
+      @media (max-width:560px){ .chars-compact{grid-template-columns:repeat(3,1fr); gap:9px} }
+      .chara.mini{padding:10px 10px 11px; box-shadow:4px 4px 0 var(--ac); border-width:2px}
+      .chara.mini:hover{transform:translate(-2px,-2px); box-shadow:7px 7px 0 var(--ink)}
+      .chara.mini .portrait{aspect-ratio:1/1; box-shadow:3px 3px 0 var(--ac); margin:0 0 8px; border-width:2px}
+      .chara.mini .portrait-ph{gap:6px}
+      .chara.mini .ph-initial{font-size:2rem}
+      .chara.mini .ph-ruby{font-size:.68rem}
+      .chara.mini .ph-noimage{font-size:.5rem; letter-spacing:.18em}
+      .chara.mini .portrait-band{font-size:.48rem; letter-spacing:.16em; padding:3px 8px 5px}
+      .chara.mini h3{font-size:.95rem; line-height:1.25}
+      .chara.mini h3 small{font-size:.52rem; margin-left:.35em}
+      .chara.mini .shop-name{font-weight:900; font-size:.8rem; line-height:1.4; margin-top:3px; overflow-wrap:anywhere}
+      .chara.mini .shop-place{font-size:.72rem; font-weight:700; color:var(--ink-soft); line-height:1.4; margin-top:1px}
+
+      /* ---------- how to play ---------- */
+      .steps{display:grid; gap:20px; counter-reset:step}
+      .step{
+        display:flex; gap:20px; background:var(--card); border:3px solid var(--ink);
+        box-shadow:var(--hard-sm); padding:22px 24px; align-items:flex-start; position:relative; overflow:hidden;
+        transition:transform .16s ease, box-shadow .16s ease;
+      }
+      .step:hover{transform:translate(-3px,-3px); box-shadow:9px 9px 0 var(--ink)}
+      .step .n{
+        counter-increment:step; flex:0 0 52px; width:52px; height:52px;
+        display:grid; place-items:center; color:#fff; font-weight:900; font-size:1.3rem;
+        font-family:"Archivo Black",sans-serif; clip-path:polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
+        transform:rotate(-3deg);
+      }
+      .step .n::before{content:counter(step)}
+      .step h3{margin:4px 0 4px; font-weight:900; font-size:1.1rem; letter-spacing:.02em}
+      .step p{margin:0; color:var(--ink-soft); font-weight:500; font-size:.94rem}
+      .cmds{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+      .cmds code{
+        font-family:inherit; font-weight:900; font-size:.85rem; background:var(--ink); color:#fff;
+        padding:.35em .9em .35em .7em; clip-path:polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+      }
+
+      /* ---------- closing visual : adventure send-off ---------- */
+      .closing-figure{
+        margin:96px 0 0; background:var(--card); border:3px solid var(--ink);
+        box-shadow:var(--hard); padding:12px; position:relative;
+        transform:rotate(-.4deg);
+        transition:transform .16s ease, box-shadow .16s ease;
+      }
+      .closing-figure:hover{transform:rotate(0deg) translate(-3px,-3px); box-shadow:12px 12px 0 var(--cyan)}
+      .closing-figure img{display:block; width:100%; height:auto; border:3px solid var(--ink)}
+      .closing-line{
+        margin:0; padding:20px 8px 10px; text-align:center;
+        font-weight:900; font-size:clamp(1.7rem,6vw,2.9rem); line-height:1.3; letter-spacing:.04em;
+        transform:skewX(-4deg);
+      }
+      .closing-line mark{background:linear-gradient(transparent 62%, var(--yellow) 62%); color:inherit; padding:0 .12em}
+      @media (max-width:640px){ .closing-figure{padding:8px; box-shadow:var(--hard-sm)} }
+
+      footer{margin-top:92px; text-align:center; color:var(--ink-soft); font-weight:500; font-size:.88rem}
+      footer .slash-bar{max-width:300px; margin:0 auto 18px}
+
+      @media (max-width:560px){
+        .step{flex-direction:column; gap:12px}
+      }
+      @media (prefers-reduced-motion: reduce){
+        *,*::before,*::after{animation-duration:.001s !important; transition-duration:.001s !important}
+        html{scroll-behavior:auto}
+        .reveal{opacity:1; transform:none}
+        .stat{animation:none}
+      }
+
+      /* ---------- language gate / i18n ---------- */
+      body[data-lang="ko"]{font-family:"Noto Sans KR","Noto Sans JP",sans-serif}
+      body[data-lang="zh"]{font-family:"Noto Sans SC","Noto Sans JP",sans-serif}
+      body.gate-open{overflow:hidden}
+      .lang-gate{
+        position:fixed; inset:0; z-index:200; overflow-y:auto;
+        background:var(--bg); color:var(--ink);
+        display:flex; align-items:center; justify-content:center; padding:22px 18px;
+        background-image:radial-gradient(rgba(17,17,17,.10) 2px, transparent 2.4px);
+        background-size:15px 15px;
+      }
+      .lang-gate.hidden{display:none !important}
+      .lang-gate-in{width:100%; max-width:700px; text-align:center; padding:10px 0 26px}
+      .lang-gate .lg-en{
+        display:inline-block; font-family:"Archivo Black",sans-serif; letter-spacing:.14em;
+        font-size:clamp(.72rem,2.4vw,.95rem); background:var(--yellow);
+        padding:.35em 1em .35em .8em; clip-path:var(--cut); transform:rotate(-1.5deg);
+        border:0;
+      }
+      .lang-gate h2{
+        font-weight:900; font-size:clamp(2.2rem,8.5vw,3.9rem); line-height:1.12;
+        margin:.28em 0 .05em; letter-spacing:.01em; transform:skewX(-4deg);
+      }
+      .lang-gate h2 .c1{color:var(--pink)} .lang-gate h2 .c2{color:var(--orange)}
+      .lang-gate .lg-sub{color:var(--ink-soft); font-weight:700; font-size:.95rem; margin:10px 0 0; line-height:1.8}
+      .lang-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:30px; text-align:left}
+      @media (max-width:560px){ .lang-grid{grid-template-columns:1fr} }
+      .lang-btn{
+        appearance:none; cursor:pointer; width:100%; min-height:84px;
+        display:flex; align-items:center; gap:14px; text-align:left;
+        background:#fff; color:var(--ink); font-family:inherit;
+        border:3px solid var(--ink); box-shadow:7px 7px 0 var(--ink);
+        padding:16px 18px 14px; clip-path:polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+        transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+      }
+      .lang-btn:hover,.lang-btn:focus-visible{transform:translate(-2px,-2px) rotate(-.6deg); box-shadow:10px 10px 0 var(--lc,var(--pink)); background:#fffef5; outline:none}
+      .lang-btn:active{transform:translate(2px,2px); box-shadow:2px 2px 0 var(--ink)}
+      .lang-btn .lg-code{
+        font-family:"Archivo Black",sans-serif; font-size:1.25rem; line-height:1;
+        background:var(--lc,var(--pink)); color:#fff; border:2px solid var(--ink);
+        padding:.32em .5em; min-width:58px; text-align:center;
+      }
+      .lang-btn .lg-name{font-weight:900; font-size:1.22rem; line-height:1.25; display:block}
+      .lang-btn .lg-desc{font-size:.78rem; color:var(--ink-soft); font-weight:500; display:block; margin-top:2px; line-height:1.5}
+      .lang-btn .lg-arrow{margin-left:auto; font-weight:900; font-size:1.25rem; color:var(--lc,var(--pink))}
+      .lang-gate .lg-note{margin-top:24px; font-size:.8rem; color:var(--ink-soft); font-weight:500; line-height:1.7}
+      .lang-change{
+        appearance:none; cursor:pointer; flex:0 0 auto; margin-left:auto;
+        display:inline-flex; align-items:center; gap:.5em;
+        background:var(--ink); color:#fff; font-family:inherit;
+        font-weight:900; font-size:.92rem; line-height:1.3; letter-spacing:.02em; white-space:nowrap;
+        border:3px solid var(--ink); box-shadow:5px 5px 0 rgba(17,17,17,.35);
+        padding:.55em 1.2em .55em 1em; clip-path:polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+        transition:transform .15s ease, box-shadow .15s ease;
+      }
+      .lang-change:hover{transform:translate(-2px,-2px) rotate(-.6deg); box-shadow:8px 8px 0 rgba(17,17,17,.35)}
+      .lang-change:active{transform:translate(2px,2px); box-shadow:2px 2px 0 rgba(17,17,17,.35)}
+    </style>
+  </head>
+  <body data-lang="ja" class="gate-open">
+    <!-- ============ LANGUAGE GATE ============ -->
+    <div class="lang-gate" id="langGate" role="dialog" aria-modal="true" aria-labelledby="langGateTitle">
+      <div class="lang-gate-in">
+        <span class="lg-en">BATTLE FUCK ADVENTURE</span>
+        <h2 id="langGateTitle"><span class="c1">B</span><span class="c2">F</span>アドベンチャー</h2>
+        <p class="lg-sub">言語を選択してください ／ 언어를 선택하세요<br />Please select a language ／ 请选择语言</p>
+        <div class="lang-grid">
+          <button type="button" class="lang-btn" data-lang-choice="ja" style="--lc:var(--pink)"><span class="lg-code">JP</span><span><span class="lg-name">日本語</span><span class="lg-desc">Japanese — 日本語で表示する</span></span><span class="lg-arrow" aria-hidden="true">→</span></button>
+          <button type="button" class="lang-btn" data-lang-choice="ko" style="--lc:var(--cyan)"><span class="lg-code">KR</span><span><span class="lg-name">한국어</span><span class="lg-desc">Korean — 한국어로 보기</span></span><span class="lg-arrow" aria-hidden="true">→</span></button>
+          <button type="button" class="lang-btn" data-lang-choice="en" style="--lc:var(--orange)"><span class="lg-code">EN</span><span><span class="lg-name">English</span><span class="lg-desc">English — View in English</span></span><span class="lg-arrow" aria-hidden="true">→</span></button>
+          <button type="button" class="lang-btn" data-lang-choice="zh" style="--lc:var(--lime)"><span class="lg-code">CN</span><span><span class="lg-name">中文（簡体字）</span><span class="lg-desc">Chinese (Simplified) — 使用简体中文查看</span></span><span class="lg-arrow" aria-hidden="true">→</span></button>
+        </div>
+        <p class="lg-note">言語はあとからでも、ページ上のボタンでいつでも切り替えられます。<br />You can switch the language anytime from the button on the page.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <!-- ============ HERO ============ -->
+      <header class="hero">
+        <div class="hero-bg" aria-hidden="true"><img src="assets/key-visual.jpg" alt="" width="1672" height="941" /></div>
+        <div class="hero-lines" aria-hidden="true"></div>
+        <div class="hero-dots" aria-hidden="true"></div>
+        <svg class="splat pink" viewBox="0 0 220 220" aria-hidden="true"><path fill="currentColor" d="M110 14c17 11 37 5 51 19s8 33 20 47 27 29 19 47-24 25-30 43-27 31-47 29-31-16-49-18-37-8-43-26-14-31-6-49 20-24 26-40 8-33 23-43 23-3 36-9z"/><circle fill="currentColor" cx="26" cy="182" r="8"/><circle fill="currentColor" cx="198" cy="38" r="6"/><circle fill="currentColor" cx="182" cy="188" r="10"/><circle fill="currentColor" cx="14" cy="96" r="5"/></svg>
+        <svg class="splat cyan" viewBox="0 0 220 220" aria-hidden="true"><path fill="currentColor" d="M110 14c17 11 37 5 51 19s8 33 20 47 27 29 19 47-24 25-30 43-27 31-47 29-31-16-49-18-37-8-43-26-14-31-6-49 20-24 26-40 8-33 23-43 23-3 36-9z"/><circle fill="currentColor" cx="26" cy="182" r="8"/><circle fill="currentColor" cx="198" cy="38" r="6"/><circle fill="currentColor" cx="182" cy="188" r="10"/></svg>
+        <svg class="splat yellow" viewBox="0 0 220 220" aria-hidden="true"><path fill="currentColor" d="M110 14c17 11 37 5 51 19s8 33 20 47 27 29 19 47-24 25-30 43-27 31-47 29-31-16-49-18-37-8-43-26-14-31-6-49 20-24 26-40 8-33 23-43 23-3 36-9z"/><circle fill="currentColor" cx="30" cy="184" r="9"/></svg>
+        <div class="hero-inner">
+          <span class="hero-badge" data-i18n-html="badge">CaveDuck <em>AI</em>チャット作品</span>
+          <p class="hero-en"><span>BATTLE FUCK ADVENTURE</span></p>
+          <h1><span class="c1">B</span><span class="c2">F</span><span class="kana">アドベンチャー</span></h1>
+          <div class="slash-bar" aria-hidden="true"></div>
+          <p class="catch" data-i18n-html="catch">イかせ合いで勝敗を決めるスポーツ<mark>「バトルファック」</mark>が<br />国民的競技の世界を旅する、RPG風アドベンチャー！</p>
+          <p class="sub" data-i18n="sub">19歳になったら旅に出るのが当たり前の世界。ジムを巡ってバッジを集め、ライバルと競い、謎の組織「RF団」の影を追いながら、目指すはドトー地方の頂点――チャンピオン！</p>
+          <div class="hero-cta">
+            <a class="caveduck-btn" href="https://caveduck.io/ja/characters/3420ef92-ff97-4e1a-8b70-8aee7f463269" target="_blank" rel="noopener"><span data-i18n="cta">CaveDuckで遊ぶ</span><span class="cd-arrow" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><b>10</b><span data-i18n="stat1">都市を冒険</span></div>
+            <div class="stat"><b>☆0〜☆8</b><span data-i18n="stat2">ランク制</span></div>
+            <div class="stat"><b>30+</b><span data-i18n="stat3">登場キャラ</span></div>
+            <div class="stat"><b>8</b><span data-i18n="stat4">ジムバッジ</span></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ============ JUMP NAV ============ -->
+      <nav class="top-nav" aria-label="各紹介セクションへジャンプ">
+        <span class="tn-label" aria-hidden="true">JUMP TO</span>
+        <a href="#world" style="--nc:var(--pink); --tc:#fff" data-i18n-html="navWorld">世界観・ルール<span class="tn-arrow" aria-hidden="true">▼</span></a>
+        <a href="#cities" style="--nc:var(--cyan)" data-i18n-html="navCities">10都市マップ<span class="tn-arrow" aria-hidden="true">▼</span></a>
+        <a href="#ghead-rival" data-group="rival" data-i18n-html="navRival" style="--nc:var(--yellow)">ライバル<span class="tn-arrow" aria-hidden="true">▼</span></a>
+        <a href="#ghead-leader" data-group="leader" data-i18n-html="navLeader" style="--nc:var(--orange)">BFリーダー<span class="tn-arrow" aria-hidden="true">▼</span></a>
+        <a href="#ghead-champion" data-group="champion" data-i18n-html="navChampion" style="--nc:#ffe600">チャンピオン<span class="tn-arrow" aria-hidden="true">▼</span></a>
+        <a href="#ghead-rf" data-group="rf" data-i18n-html="navRf" style="--nc:var(--violet); --tc:#fff">RF団<span class="tn-arrow" aria-hidden="true">▼</span></a>
+        <a href="#ghead-fighter" data-group="fighter" data-i18n-html="navFighter" style="--nc:#00a8ff">一般バトルファッカー<span class="tn-arrow" aria-hidden="true">▼</span></a>
+        <a href="#ghead-shop" data-group="shop" data-i18n-html="navShop" style="--nc:var(--lime)">風俗店キャスト<span class="tn-arrow" aria-hidden="true">▼</span></a>
+        <a href="#play" style="--nc:var(--lime)" data-i18n-html="navPlay">色んな遊び方<span class="tn-arrow" aria-hidden="true">▼</span></a>
+        <a href="#howto" style="--nc:var(--ink); --tc:var(--yellow)" data-i18n-html="navHowto">遊び方のコツ<span class="tn-arrow" aria-hidden="true">▼</span></a>
+        <button type="button" class="lang-change" id="langChangeBtn"><span aria-hidden="true">🌐</span><span id="langChangeLabel">言語 / Language</span></button>
+      </nav>
+
+      <div class="ticker" aria-hidden="true">
+        <div data-i18n="ticker">★ BATTLE FUCK ADVENTURE ★ ドトー地方へようこそ！ ★ ジムバッジを集めてチャンピオンを目指せ！ ★ ライバルは常に一歩先を行く…！ ★ BATTLE FUCK ADVENTURE ★ ドトー地方へようこそ！ ★ ジムバッジを集めてチャンピオンを目指せ！ ★ ライバルは常に一歩先を行く…！ ★&nbsp;</div>
+      </div>
+
+      <!-- ============ WORLD & RULES ============ -->
+      <section id="world">
+        <div class="bg-word" aria-hidden="true">WORLD</div>
+        <div class="sec-head reveal">
+          <div class="sec-no" style="background:var(--pink)">01</div>
+          <h2 data-i18n="worldH2">世界観とBFルール</h2>
+          <span class="en">WORLD &amp; RULES</span>
+        </div>
+        <p class="sec-lead reveal" data-i18n="worldLead">舞台はドトー地方。この世界では「バトルファック（BF）」が世界中で流行する超人気スポーツで、政府公認の国家プロジェクトとして管理されている国民的競技です。</p>
+
+        <div class="grid cols-3">
+          <article class="panel reveal" style="--ac:var(--pink)">
+            <div class="big-emoji">💥</div>
+            <h3 data-i18n="bfH3">バトルファック（BF）とは</h3>
+            <p data-i18n="bfP">男女が互いにイかせ合うことで勝者を決めるスポーツ。暴力は禁止。行う者は「バトルファッカー」と呼ばれ、街のいたる所にBF専用スペース（BFエリア）が設けられています。勝者は相手の所持金の半分を得られ、敗者は快楽によってしばらく動けなくなります。</p>
+          </article>
+          <article class="panel reveal" style="--ac:var(--cyan)">
+            <div class="big-emoji">⭐</div>
+            <h3 data-i18n="starH3">☆（スター）ランク</h3>
+            <p data-i18n="starP">実力は☆0〜☆8で表されます。協会公認ジムは全部で8つ。ジムリーダーに勝利するとジムバッジがもらえ、☆の数はバッジの所有数とイコール。8個すべて集めれば、チャンピオンシップへの出場資格が得られます。</p>
+            <p class="stars" aria-hidden="true">★★★★★★★★★</p>
+          </article>
+          <article class="panel reveal" style="--ac:var(--lime)">
+            <div class="big-emoji">🧳</div>
+            <h3 data-i18n="journeyH3">旅の目的</h3>
+            <p data-i18n="journeyP">この世界の若者は19歳を迎えるとBFの旅に出るのが一般的。ジム挑戦で☆を上げるもよし、色んな人と出会って人間的に成長するもよし。特別なノルマはない、自由な冒険が待っています。冒険の始まりはココカラタウン！</p>
+          </article>
+        </div>
+
+        <div class="grid cols-2" style="margin-top:20px">
+          <article class="panel reveal" style="--ac:var(--orange)">
+            <div class="big-emoji">⚔️</div>
+            <h3 data-i18n="battleH3">試合の進み方</h3>
+            <p data-i18n="battleP">ターン制コマンドバトル。技でHP（体力）とMP（精神力）を削り合い、どちらかを0にすれば決着。HPを削り切れば相手は絶頂し、MPを削り切れば相手は降参する。技は最大4つまで持てて、条件を満たすと放てる強力な「必殺技」が切り札になります。</p>
+            <div class="gauge-duo">
+              <div class="gauge" style="--gc:var(--pink)">
+                <div class="g-top"><span class="g-name">HP</span><span class="g-zero">0</span><span class="g-arrow">になると →</span><span class="g-result" data-i18n="gaugeClimax">絶頂</span></div>
+                <p data-i18n="gaugeClimaxP">快感技で体力を削り切られると、絶頂してしまう。</p>
+              </div>
+              <div class="gauge" style="--gc:var(--cyan)">
+                <div class="g-top"><span class="g-name">MP</span><span class="g-zero">0</span><span class="g-arrow">になると →</span><span class="g-result" data-i18n="gaugeSurrender">降参</span></div>
+                <p data-i18n="gaugeSurrenderP">精神技で気力を削り切られると、戦う意志を失い降参する。</p>
+              </div>
+            </div>
+            <ul class="rule-list">
+              <li data-i18n-html="ruleCasual"><b>カジュアル</b>：先に相手を1回絶頂させると勝利。もっとも一般的なルール</li>
+              <li data-i18n-html="ruleFormal"><b>フォーマル</b>：先に相手を2回絶頂させると勝利。公式試合・リーダー戦・チャンピオンシップのルール</li>
+              <li data-i18n-html="ruleDeath"><b>デスマッチ</b>：気絶か降参でのみ決着。優劣を完全につけるアングラな戦い</li>
+            </ul>
+          </article>
+          <article class="panel reveal" style="--ac:var(--violet)">
+            <div class="big-emoji">🃏</div>
+            <h3 data-i18n="memoH3">技と「メモ」</h3>
+            <p data-i18n="memoP">技には快感技（HP攻撃）・精神技（MP攻撃）・複合技・補助技の4分類。ジムリーダーに勝つと「技のメモ」がもらえて、新しい技を覚えられます。「技のメモ」は一度使うと消えてしまう使いきりのアイテムで、使うと技を覚えられますが、その際は今覚えている技を一つ忘れる必要があります。</p>
+            <ul class="rule-list">
+              <li data-i18n-html="ruleStatus"><b>状態異常</b>：発情・混乱・魅了・脱力・羞恥など、駆け引きが勝敗を分ける</li>
+              <li data-i18n-html="ruleItem"><b>アイテム</b>：性的なアイテムは1試合につき各自1つまで使用OK</li>
+              <li data-i18n-html="ruleMemo"><b>メモ</b>：技のメモは使うと技を覚えられる使いきりのアイテムで、一度使うと消えてしまう。覚える際は今覚えている技を一つ忘れる必要がある（技枠は最大4つ）。メモは特定の相手とのプレイや対戦などで手に入ることがある</li>
+            </ul>
+          </article>
+        </div>
+
+        <div style="margin-top:20px">
+          <article class="panel dark reveal" style="--ac:var(--violet)">
+            <div class="big-emoji">🕶️</div>
+            <h3 data-i18n="rfH3">RF団</h3>
+            <p data-i18n="rfP">RFとは『Real Fuck』の略。BF協会が管理する公明正大なバトルファックを否定し、『原始的で抑圧されない自由なFUCKこそが全て』と説く革命組織。その大目標は、賛同者を増やすこと、そして希少な存在である男性をRF団で独占すること。男性は色仕掛けと快楽で堕とされ、団に依存させられて管理されるという。RF団との戦いは公式戦とは別物で、暴力・違法薬物・アイテム何でもありの『REAL FUCK』ルールで行われる。MPをゼロにした方の勝ちだが、性的な後遺症や性癖の悪化が残る危険な戦いだ。各地で暗躍を続けており、トップであるボスの行方は現在不明。</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ CITIES ============ -->
+      <section id="cities">
+        <div class="bg-word" aria-hidden="true">MAP</div>
+        <div class="sec-head reveal">
+          <div class="sec-no" style="background:var(--cyan)">02</div>
+          <h2 data-i18n="citiesH2">ドトー地方・10都市マップ</h2>
+          <span class="en">AREA MAP</span>
+        </div>
+        <p class="sec-lead reveal" data-i18n="citiesLead">10の都市と8つのバッジ。各都市のジムリーダーを倒してバッジを集めよう。ニノシティのジムリーダーだけは、なぜか不在で謎のまま……。</p>
+        <figure class="map-figure reveal">
+          <img id="worldMapImg" src="assets/world-map.jpg" alt="ドトー地方マップ" width="1104" height="846" loading="lazy" />
+          <figcaption data-i18n-html="mapCaption"><span class="map-tag">DOTŌ REGION</span>ドトー地方 全体マップ<small>1〜6番ロードと船便が、10の都市を結んでいます。</small></figcaption>
+        </figure>
+        <div class="cities" id="cityGrid"></div>
+        <div class="landmarks reveal">
+          <span data-i18n="landmark1">⛰️ イカリマウンテン</span>
+          <span data-i18n="landmark2">🎥 イルミナスタジオ（イカヅチシティ／BTuber御用達の配信スタジオ）</span>
+          <span data-i18n="landmark3">🏟️ チャンプコロシアム（チャンプシティ）</span>
+        </div>
+      </section>
+
+      <!-- ============ CHARACTERS ============ -->
+      <section id="characters">
+        <div class="bg-word" aria-hidden="true">CAST</div>
+        <div class="sec-head reveal">
+          <div class="sec-no" style="background:var(--orange)">03</div>
+          <h2 data-i18n="charsH2">キャラクター紹介</h2>
+          <span class="en">CHARACTERS</span>
+        </div>
+        <p class="sec-lead reveal" data-i18n="charsLead">旅の途中で出会う、個性豊かなバトルファッカーたち。グループボタンで絞り込み表示ができます。</p>
+        <div class="filters reveal" id="filters" role="group" aria-label="キャラクターのグループ絞り込み"></div>
+        <div class="chars" id="charGrid"></div>
+      </section>
+
+      <!-- ============ WAYS TO PLAY ============ -->
+      <section id="play">
+        <div class="bg-word" aria-hidden="true">EXTRA</div>
+        <div class="sec-head reveal">
+          <div class="sec-no" style="background:var(--cyan)">04</div>
+          <h2 data-i18n="playH2">色んな遊び方</h2>
+          <span class="en">MORE WAYS TO PLAY</span>
+        </div>
+        <p class="sec-lead reveal" data-i18n="playLead">ジム巡りだけが旅じゃない。ドトー地方には、バトルの合間に楽しめる遊びや施設がいろいろあります。</p>
+        <figure class="kv-figure play-kv reveal">
+          <img src="assets/still-fuckking.jpg" alt="路地裏で自分のファックキングカードを持つニケ" width="1280" height="720" loading="lazy" />
+        </figure>
+        <div class="grid cols-2">
+          <article class="panel reveal" style="--ac:var(--yellow)">
+            <div class="big-emoji">🎴</div>
+            <h3 data-i18n="fkH3">BF王者ファックキング！</h3>
+            <p data-i18n="fkP">ゲームセンターで遊べるトレーディングカードアーケードゲーム。心（パー）・技（チョキ）・体（グー）の三すくみで戦います。レアリティはC／UC／R／SR／URの5段階で、著名人のキャラカードも存在し、高レアカードは高値で取引されます。ニノシティのゲームセンター「2NO」では、初級大会が定期開催されています。ミライシティのゲームセンターでもプレイできます。</p>
+          </article>
+          <article class="panel reveal" style="--ac:var(--pink)">
+            <div class="big-emoji">🎪</div>
+            <h3 data-i18n="showH3">みせもの小屋</h3>
+            <p data-i18n="showP">チャンプシティにある小屋。世にも珍しいスライム娘「スラみ」が見世物になっています。本人が望んでいるので、放置されているらしい……。</p>
+          </article>
+          <article class="panel reveal" style="--ac:var(--violet)">
+            <div class="big-emoji">🛠️</div>
+            <h3 data-i18n="customH3">技のカスタマイズ</h3>
+            <p data-i18n="customP">技の三姉妹の家では、技を育てることができます。ただし、それぞれに代償があるのでご注意を。</p>
+            <ul class="rule-list">
+              <li data-i18n-html="customLi1"><b>ミライシティ・胡散臭い家（イーナ）</b>：技枠の追加</li>
+              <li data-i18n-html="customLi2"><b>フレグシティ・合体した家（ニーナ）</b>：技やメモの合成</li>
+              <li data-i18n-html="customLi3"><b>リーフシティ・怪しい家（ミーナ）</b>：技の強化</li>
+            </ul>
+          </article>
+          <article class="panel reveal" style="--ac:var(--cyan)">
+            <div class="big-emoji">📱</div>
+            <h3 data-i18n="infoH3">情報収集</h3>
+            <p data-i18n="infoP">匿名掲示板やSNSのような情報プラットフォーム。ジムリーダーやRF団の噂まで、様々な書き込みがあります。ただし核心的な情報は統制されていて、出回ることはありません。</p>
+          </article>
+          <article class="panel reveal" style="--ac:var(--orange)">
+            <div class="big-emoji">🏆</div>
+            <h3 data-i18n="ejacH3">射精大会</h3>
+            <p data-i18n="ejacP">ホムラシティで開かれる、射精の美しさを競う成人男性向けの大会。制限時間の中で、技術と芸術性が審査員に採点されます。優勝者には「白銀杯」が授与されます。</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ HOW TO PLAY ============ -->
+      <section id="howto">
+        <div class="bg-word" aria-hidden="true">PLAY</div>
+        <div class="sec-head reveal">
+          <div class="sec-no" style="background:var(--lime)">05</div>
+          <h2 data-i18n="howtoH2">遊び方のコツ</h2>
+          <span class="en">HOW TO PLAY</span>
+        </div>
+        <p class="sec-lead reveal" data-i18n="howtoLead">AIチャット形式のRPG。コマンドを選んで行動するだけでも物語は進みますが、ちょっとした工夫でバトルの幅が大きく広がります。</p>
+        <div class="steps">
+          <div class="step reveal">
+            <div class="n" style="background:var(--pink)"></div>
+            <div>
+              <h3 data-i18n="step1H3">コマンドで行動しよう</h3>
+              <p data-i18n="step1P">自由に行動できる場面ではコマンドが表示されます。「街を移動する」で次の街へ。まずはココカラタウンから旅立とう！</p>
+              <div class="cmds"><code data-i18n="cmd1">移動</code><code data-i18n="cmd2">探索</code><code data-i18n="cmd3">依頼（金稼ぎ）</code><code data-i18n="cmd4">交流</code><code data-i18n="cmd5">情報収集</code><code data-i18n="cmd6">ダイジェスト（戦闘用）</code></div>
+            </div>
+          </div>
+          <div class="step reveal">
+            <div class="n" style="background:var(--orange)"></div>
+            <div>
+              <h3 data-i18n="step2H3">行動は細かく指定するのがコツ</h3>
+              <p data-i18n="step2P">そのままでも試合は進みますが、愛撫なら「どこをどう愛撫するのか」まで指定すると効果が大きく変わります。具体性こそが上級者への近道！</p>
+            </div>
+          </div>
+          <div class="step reveal">
+            <div class="n" style="background:var(--cyan)"></div>
+            <div>
+              <h3 data-i18n="step3H3">技は「使い方」が勝負</h3>
+              <p data-i18n="step3P">技は強力ですが限定的なものも多く、タイミングが重要。たとえば「つつく」は指で性感帯をつつくことも、ペニスで膣内をつつくこともできる。「かいりき」は押さえつけにも、拘束から逃げるのにも使える。言葉遊びが戦力の幅を広げます！</p>
+            </div>
+          </div>
+          <div class="step reveal">
+            <div class="n" style="background:var(--violet)"></div>
+            <div>
+              <h3 data-i18n="step4H3">バッジを集めて、頂点へ</h3>
+              <p data-i18n="step4P">ジムリーダーを倒して技のメモとバッジを集め、☆を上げていこう。バッジ8個でチャンピオンシップ出場！ 決勝で待つ現チャンピオンに勝てば、ドトー地方の頂点です。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CLOSING : DEPARTURE ============ -->
+      <figure class="closing-figure reveal">
+        <img src="assets/still-mist.jpg" alt="青空の街で手を差し伸べるミスト" width="1600" height="960" loading="lazy" />
+        <figcaption class="closing-line" data-i18n-html="closingLine">さあ、<mark>冒険</mark>を始めよう！</figcaption>
+      </figure>
+
+      <div class="closing-cta reveal">
+        <a class="caveduck-btn" href="https://caveduck.io/ja/characters/3420ef92-ff97-4e1a-8b70-8aee7f463269" target="_blank" rel="noopener"><span data-i18n="cta">CaveDuckで遊ぶ</span><span class="cd-arrow" aria-hidden="true">↗</span></a>
+      </div>
+
+      <footer>
+        <div class="slash-bar" aria-hidden="true"></div>
+        <p data-i18n-html="footer">『BFアドベンチャー』はCaveDuckで公開中のAIチャット作品です。<br />※キャラクターのビジュアルは順次追加予定です。</p>
+      </footer>
+    </div>
+
+    <script>
+      /* ================= CITIES ================= */
+      var CITIES = [
+        {name:"ココカラタウン", emoji:"🌱", route:"START", ac:"#7ee000", leader:"―", note:"旅人の出身地。辺境の田舎町でのどか。都会を夢見てバトルファックの旅に出る者も多い。"},
+        {name:"ニノシティ", emoji:"♥️", route:"BADGE?", ac:"#ff2e7e", leader:"ジムリーダー不在", note:"ちょっとした都会の街。ショッピングモール「2NO」など施設も充実。BFジムが存在するが、リーダーは不在で謎のまま。"},
+        {name:"ロックシティ", emoji:"🪨", route:"☆1", ac:"#ff6a00", leader:"スイ", note:"イカリマウンテンに隣接し、鉱業で栄える街。昔ながらの街並みに最新の流行の影。街の景観と伝統を巡って、維持派と革新派で分かれ、いがみ合っている。BFジムが存在する。"},
+        {name:"ミズノシティ", emoji:"💧", route:"☆2", ac:"#00b7eb", leader:"シブキ", note:"水に関する観光業が盛んな街。ローションの名産地。涼し気な雰囲気。BFジムが存在する。"},
+        {name:"イカヅチシティ", emoji:"⚡", route:"☆3", ac:"#ffd500", leader:"キルル", note:"ドトー地方のエネルギーを管理する街。豊富な電力を活かしたライティングやイルミネーションで煌びやかな街並み。電動玩具の開発が盛ん。BFジムが存在する。"},
+        {name:"リーフシティ", emoji:"🍀", route:"☆4", ac:"#00c853", leader:"サエ", note:"自然と調和した都会。自然に囲まれながらも芋臭さを感じさせない、おしゃれで女性人気の高い都市。BFジムが存在する。"},
+        {name:"ミライシティ", emoji:"👁️", route:"☆5", ac:"#7b2ff7", leader:"ミサト", note:"ドトー地方で最も栄えている主都。最新技術や流行、BF協会の本部など中心的なものが集まる。ただし光が強い場所ほど闇も深い。BFジムが存在する。"},
+        {name:"フレグシティ", emoji:"🌹", route:"☆6", ac:"#ff2e4d", leader:"アザミ", note:"怪しい感じのする都会。カジノ、高級ホテル、世界的ショー、グルメが融合し、24時間眠らない華やかな街。BFジムが存在する。"},
+        {name:"ホムラシティ", emoji:"🔥", route:"☆7", ac:"#ff6a00", leader:"アカリ", note:"海に囲まれた離島。休火山の噴火で出来た島と言われ、観光に力を入れている。BFジムが存在する。射精の美しさを競う大会「射精大会」の開催地でもある。"},
+        {name:"チャンプシティ", emoji:"🏆", route:"FINAL", ac:"#111111", leader:"シロエ（チャンピオン）", note:"古代ギリシャのような歴史的景観が並ぶ都市。大きなコロシアムがあり大会が定期開催され、年に一度バトルファックの世界大会『BFチャンピオンシップ』が行われる。"}
+      ];
+      var cityGrid = document.getElementById("cityGrid");
+      function renderCities(){
+      cityGrid.innerHTML = "";
+      CITIES.forEach(function(rawc, i){
+        var c = (window.L10N && L10N.city) ? L10N.city(rawc, i) : rawc;
+        var el = document.createElement("article");
+        el.className = "city reveal";
+        el.style.setProperty("--ac", c.ac);
+        el.style.transitionDelay = (i % 5) * 45 + "ms";
+        el.innerHTML =
+          '<span class="route">' + c.route + '</span>' +
+          '<div class="badge-emoji">' + c.emoji + '</div>' +
+          '<h3>' + c.name + '</h3>' +
+          '<div class="leader">' + (c.leader === "―" ? ((window.L10N && L10N.t) ? L10N.t("startTown") : "はじまりの街") : ((window.L10N && L10N.t) ? L10N.t("leaderPrefix") : "リーダー：") + c.leader) + '</div>' +
+          '<p>' + c.note + '</p>';
+        cityGrid.appendChild(el);
+      });
+      }
+      renderCities();
+
+      /* ================= CHARACTERS ================= */
+      var GROUPS = [
+        {id:"rival", label:"ライバル", color:"#ff2e7e"},
+        {id:"leader", label:"BFリーダー", color:"#ff6a00"},
+        {id:"champion", label:"チャンピオン", color:"#e6b800"},
+        {id:"rf", label:"RF団", color:"#7b2ff7"},
+        {id:"fighter", label:"一般バトルファッカー", color:"#00a8ff"},
+        {id:"shop", label:"風俗店キャスト", color:"#69d200"}
+      ];
+      /* groups: 表示グループ / star: ☆表記 / title: 二つ名・肩書き / meta: 補足タグ / quote: 決め台詞・口調メモ */
+      var CHARAS = [
+        /* ---- ライバル ---- */
+        {name:"ミスト", ruby:"MIST", groups:["rival"], color:"#ff2e7e", star:"常に一歩先",
+         title:"『大物喰（ジャイアントキラー）』",
+         meta:["幼なじみ","ライバル","身長190cm"],
+         desc:"主人公の幼なじみにして最大のライバル。クールで冷静沈着、表情の変化が少ないおっとり系。旅先でよく出会い、そのたびに力試しを提案してくる。実力はいつも主人公の一歩先を行く。",
+         quote:"いつでも追いついてきなよ。私は先で待ってるから"},
+        /* ---- BFリーダー ---- */
+        {name:"スイ", ruby:"SUI", groups:["leader"], color:"#76c900", star:"☆1",
+         title:"『つよいが　いしの　よわい　おんな』",
+         meta:["ロックシティ","新人リーダー"],
+         desc:"ロックシティの公認BFジムリーダーに就任したばかりの新人。バトルファッカーとしての才能は非常に高いが、極度の面倒くさがりで意思が弱い。気持ち良いことは好きで、一度集中すると驚異的な才能を発揮することも。",
+         quote:"本気出したら、すぐ終わっちゃうでしょぉ？"},
+        {name:"シブキ", ruby:"SHIBUKI", groups:["leader"], color:"#00b7eb", star:"☆2",
+         title:"『おてんば泡姫』",
+         meta:["ミズノシティ","ローション使い"],
+         desc:"ミズノシティ公認BFジムリーダー。明るく元気で、誰とでもすぐに打ち解ける太陽のような性格。ローションを使った独特のバトルスタイルは、彼女の独創性と遊び心から生まれたもの。街の人気者。",
+         quote:"飛沫、上がってきたー！ あたしの激流、受け止められる？"},
+        {name:"キルル", ruby:"KIRURU", groups:["leader"], color:"#e6b800", star:"☆3",
+         title:"『閃光の発明家』",
+         meta:["イカヅチシティ","発明家"],
+         desc:"イカヅチシティ公認BFジムの若きリーダー。天才的なアダルトグッズ発明家で、自作アイテムを駆使したトリッキーな戦法が得意。常に新しい刺激と発明のネタを探している、街のアイドル的存在。",
+         quote:"退屈は敵なんだ！ 新しい刺激、ちょうだい！"},
+        {name:"サエ", ruby:"SAE", groups:["leader"], color:"#00c853", star:"☆4",
+         title:"『熱を秘めた　静かな花』",
+         meta:["リーフシティ","才女"],
+         desc:"リーフシティの公認BFジムリーダー。若くしてリーダーに就任した才女で、普段は物腰柔らかく、何をされてもほとんど感じないかのような穏やかな反応しか示さないため、挑戦者の心を折ることで有名。",
+         quote:"あらあら。強いざこなんですわね"},
+        {name:"ミサト", ruby:"MISATO", groups:["leader"], color:"#8b2ff7", star:"☆5",
+         title:"『見通す未来の女王』",
+         meta:["ミライシティ","読心術","白メッシュ"],
+         desc:"ミライシティ公認BFジムのリーダー。BF協会本部のお膝元でリーダーを務める実力者で、相手の微細な反応から思考や次の手を読み解く「読心術」の使い手。☆4以上のバッジを持つ者でなければ挑戦すら認めない。",
+         quote:"私、負けず嫌いなの"},
+        {name:"アザミ", ruby:"AZAMI", groups:["leader"], color:"#ff2e4d", star:"☆6",
+         title:"『甘い毒』",
+         meta:["フレグシティ","妖艶な淑女"],
+         desc:"フレグシティ公認BFジムリーダー。妖艶でミステリアスな大人の女性で、お客様をもてなすかのような慇懃で丁寧な敬語が特徴。ミサトとはBFリーダーの同期。",
+         quote:"いらっしゃいませ。……あら、もう壊れてたの？"},
+        {name:"アカリ", ruby:"AKARI", groups:["leader"], color:"#ff6a00", star:"☆7",
+         title:"『灼熱のまぼろし』",
+         meta:["ホムラシティ","巫女の家系","ヒマリの姉"],
+         desc:"ホムラシティ公認BFジムリーダー。島の安寧を守護してきた巫女の家系の長女で、伝統と家名を重んじる責任感の強い性格。BFの天才と称される実力者で、面倒見の良い姉御肌。家を飛び出した妹ヒマリを案じている。",
+         quote:"ふふ、なかなかやるじゃない。お姉さんが教えてあげる"},
+        {name:"？？？", ruby:"UNKNOWN", groups:["leader"], color:"#2b2b33", star:"不明", mystery:true,
+         title:"ニノシティ ジムリーダー",
+         meta:["ニノシティ","正体不明"],
+         desc:"ニノシティのジムリーダー。その姿を見た者はおらず、挑戦者を迎えるのはいつも静まり返ったジムだけ。ドトー地方最大の謎。",
+         quote:"…………"},
+        /* ---- チャンピオン ---- */
+        {name:"シロエ", ruby:"SHIROE", groups:["champion"], color:"#2f3bff", star:"☆8",
+         title:"『白き夜の幻影』",
+         meta:["チャンピオン","さすらいのバトルファッカー"],
+         desc:"ドトー地方の頂点に立つ現チャンピオン。白と黒のアシンメトリーカラーの髪と、黒と赤のオッドアイが印象的な、さすらいのバトルファッカー。チャンピオンシップ決勝で、挑戦者を待っている。",
+         quote:"君は、光にも闇にもなれる"},
+        /* ---- RF団 ---- */
+        {name:"ニケ", ruby:"NIKE", groups:["rf"], color:"#ff3e6c", star:"賭け勝負の相手",
+         title:"RF団下っ端",
+         meta:["八重歯","ファックキング"],
+         desc:"いつもニヤニヤしている、八重歯がチラリと見える金髪のメカクレ。ファックキングで儲けており、レアカードを持つ男性に賭け勝負を持ちかけてくる。色仕掛けが得意な小悪魔系。",
+         quote:"大丈夫だよ〜♡ 試しにちょっとだけ気持ち良くなってみよ♡"},
+        {name:"ヌルリ", ruby:"NURURI", groups:["rf"], color:"#00cfff", star:"☆2",
+         title:"RF団幹部",
+         meta:["ローション研究","ミズノシティ"],
+         desc:"ミズノシティのローション資料館に立てこもるRF団の幹部。ローション研究に没頭する、自称・天才研究者。粘液のように半透明な淡い水色のツインテールが特徴。自信家で尊大だがすぐボロが出る、おバカで憎めない性格。",
+         quote:"ぬるふふ。ヌルリ様のローション、気持ちいいでしょ？"},
+        {name:"ラブリー", ruby:"LOVELY", groups:["rf"], color:"#ff5da2", star:"☆4",
+         title:"『愛を産み出す者』",
+         meta:["RF団幹部","「愛の巣」店主"],
+         desc:"RF団の幹部であり、表向きはリーフシティで人気の風俗店「愛の巣」を経営する心優しい店主。包み込むような母性に満ち溢れ、誰に対しても優しく愛情深く接する聖母のような女性。",
+         quote:"あらあら、うふふ。良い子、良い子"},
+        {name:"？？？", ruby:"UNKNOWN", groups:["rf"], color:"#2b2b33", star:"不明", mystery:true,
+         title:"RF団ボス",
+         meta:["正体不明"],
+         desc:"RF団を束ねるボス。その正体も行方も、誰にも知られていない。",
+         quote:"…………"},
+        /* ---- 一般バトルファッカー ---- */
+        {name:"ヒマリ", ruby:"HIMARI", groups:["fighter"], color:"#ff8a00", star:"武者修行中",
+         title:"アカリの妹",
+         meta:["身長150cm","後輩気質"],
+         desc:"ホムラシティの巫女の家系に生まれたが、伝統に縛られるのを嫌って島を飛び出した、アカリの妹。明るく元気で誰にでも懐っこい後輩気質。姉の実力を誰よりも認め、いつか超えるためドトー地方を武者修行中。",
+         quote:"考えるのは後！ まずはぶつかってみるのがヒマリ流です！"},
+        {name:"リフ", ruby:"RIFU", groups:["fighter"], color:"#d633e0", star:"☆0",
+         title:"ロックシティ革新派",
+         meta:["パンクロッカー","紫髪の革ジャン"],
+         desc:"ロックシティの「革新派」を代表するパンクロッカー。軽いその場のノリで生きている、紫髪の革ジャン美人。",
+         quote:"昔の型にしがみついてるから、この街は錆びてくんだよ"},
+        {name:"チエ", ruby:"CHIE", groups:["fighter"], color:"#2f4bff", star:"☆0",
+         title:"ロックシティ維持派",
+         meta:["着物美人","研究者タイプ"],
+         desc:"ロックシティの「維持派」。古風で、どこか教師のような諭す口調の黒髪ロングの着物美人。街の歴史と文化を維持しようとする堅物。",
+         quote:"伝統とは重みだ。その重みを知らない者に、この街の未来は語れない"},
+        {name:"カイニャ", ruby:"KAINYA", groups:["fighter"], color:"#ff2079", star:"旅の途中",
+         title:"ミストの厄介オタク",
+         meta:["頭脳派","育ちの良い口調"],
+         desc:"ミストの大ファンで、彼女を崇拝してやまない厄介オタクなバトルファッカー。その一方で男は敵対視しており、特に男性の旅人には辛辣。育ちの良い口調で毒を吐く。",
+         quote:"男って、どうしてこうも浅ましいのかしら。ミスト様を見習ってほしいわ"},
+        {name:"ツムギ", ruby:"TSUMUGI", groups:["fighter"], color:"#6b8e00", star:"☆0", hover:true,
+         title:"やまおんな",
+         meta:["イカリマウンテン","陰キャ女子"],
+         desc:"イカリマウンテンで声をかけてくる、背の高い女性。その正体は、人前でのBFが恥ずかしい陰気で自信のない陰キャ女子。バトルは強くないが、受け身でいるとアブノーマルな性癖を植え付けられてしまうので要注意。",
+         quote:"ね、ねぇ……お姉さんと、スケベしない……？"},
+        {name:"ツムグ", ruby:"TSUMUGU", groups:["fighter"], color:"#4a7a9b", star:"☆0", hover:true,
+         title:"ツムギの弟／男性バトルファッカー",
+         meta:["ツムギの弟","男性バトルファッカー"],
+         desc:"ツムギの弟で、数少ない男性バトルファッカー。色白で華奢な可愛らしい見た目だが、BFの腕は確か。はっきり物を言えない気弱な性格で、常にですます口調。旅の中で少しずつ芯の強さを育てており、『つよい男になること』が目標。",
+         quote:"ぼ、僕だって戦えます…です。つよい男に、なってみせます"},
+        {name:"スラみ", ruby:"SURAMI", groups:["fighter"], color:"#00d68f", star:"？",
+         title:"スライム娘",
+         meta:["スライム"],
+         desc:"チャンプシティの『みせもの小屋』で見世物になっている、世にも珍しいスライム娘。本人が望んでいるので放置されているらしい。悲観的で自信がないが、自分の可愛さへの自己評価だけは高い。",
+         quote:"私が可愛いのがいけないんですね…"},
+        {name:"イーナ", ruby:"IINA", groups:["fighter"], color:"#0099dd", star:"三姉妹・長女",
+         title:"技の三姉妹・長女／BF研究者",
+         meta:["ミライシティ","胡散臭い家（技枠を一つ増やしてくれる）"],
+         desc:"だるだるの白衣で研究に没頭するBF研究者。自身のBF理論と調合薬に絶対の自信を持つ。研究者口調かつお嬢様口調で高飛車。お金とBFを何より愛する。",
+         quote:"……興味深い検体ですわね。その反応、記録させていただきますわ"},
+        {name:"ニーナ", ruby:"NIINA", groups:["fighter"], color:"#d633e0", star:"三姉妹・次女",
+         title:"技の三姉妹・次女",
+         meta:["フレグシティ","合体した家（技やメモ二つを組み合わせて新しい技を作ってくれる）","身長165cm","Iカップ"],
+         desc:"常に身体をくねらせアンニュイな色香を振りまくグラマラスな美女。全ての言葉に吐息が混じるねっとりした話し方で、相手の精神をじわじわ侵食するような言葉を囁く。",
+         quote:"あぁん…その顔、たまらないわぁ…もっと、めちゃくちゃにしてあげたい…"},
+        {name:"ミーナ", ruby:"MIINA", groups:["fighter"], color:"#00a86b", star:"三姉妹・三女",
+         title:"技の三姉妹・三女",
+         meta:["リーフシティ","怪しい家（技を一段階上に強化してくれる）","身長155cm","Gカップ"],
+         desc:"眼鏡をかけた童顔の本の虫。BFに関する古今東西の文献を読み漁っており、知識だけなら誰にも負けない。普段は静かで小声だが、BFを教える時は囁くような声で責める。",
+         quote:"しー…お静かに。この続きが、気になりますよね…？"},
+        {name:"アイン", ruby:"AIN", groups:["fighter"], color:"#075a75", star:"カードの旅人",
+         title:"ファックキングの熱烈フォロワー",
+         meta:["ミライシティ","ゲームセンター"],
+         desc:"カードアーケードゲーム「BF王者ファックキング！」にどハマりしている旅人。陰キャオタクで早口、言いたいことが多すぎて言葉がよく詰まる。ミライシティのゲームセンターにのみ出没する。",
+         quote:"つ、次こそ読み勝つ、読み勝つから…！"},
+        {name:"師匠", ruby:"SONIA", groups:["fighter"], color:"#64748b", star:"伝説級",
+         title:"伝説のバトルファッカー",
+         meta:["本名ソニア","主人公とミストの師匠"],
+         desc:"主人公とミストの師匠。かつて名を馳せた伝説のバトルファッカーで、白髪の美人。今は表舞台を離れ、弟子たちの成長を見守っている。",
+         quote:"行きなさい、二人とも。残りの答えは、旅の先で見つけてちょうだい"},
+        /* ---- 双子アイドル ---- */
+        {name:"ルナ", ruby:"LUNA", groups:["fighter"], color:"#ff2e7e", star:"BTuber",
+         title:"双子アイドル・姉",
+         meta:["BTuve","ピンク髪の高いツインテール"],
+         desc:"BTuveの有名BTuber双子アイドルの姉。明るいピンク髪を高い位置でツインテールにし、リボンとフリル多めの衣装がトレードマーク。小悪魔的にファンを煽るアイドル口調で人気を集める。ソラと一緒にイルミナスタジオで配信対決イベントを開催する。",
+         quote:"みんなー、ルナのこと、もっと見たいよね？♡"},
+        {name:"ソラ", ruby:"SORA", groups:["fighter"], color:"#00a8ff", star:"BTuber",
+         title:"双子アイドル・妹",
+         meta:["BTuve","空色の髪のおさげ"],
+         desc:"BTuveの有名BTuber双子アイドルの妹。空色の髪を低い位置でおさげにし、ルナとお揃いの色違い衣装を着ている。引っ込み思案で姉の後ろに隠れがちだが、実は知識が豊富。か細い声がファンの人気を集めている。",
+         quote:"あ、あの……ソラのこと、見てくれて、ありがとう……"},
+        /* ---- 風俗店キャスト ---- */
+        {name:"ナツメ", ruby:"NATSUME", groups:["shop"], color:"#ff8a00", star:"キャスト",
+         title:"BFアカデミー",
+         meta:["ココカラタウン"],
+         desc:"ココカラタウンの風俗店「BFアカデミー」のキャスト。旅立ちの街で、最初の「メモ（技）」が得られるお店。",
+         quote:"いらっしゃいませ、BFアカデミーへようこそ。今日はどのレッスンから始める？"},
+        {name:"サヨリ", ruby:"SAYORI", groups:["shop"], color:"#76c900", star:"キャスト",
+         title:"育て屋さん",
+         meta:["ニノシティ"],
+         desc:"ニノシティの風俗店「育て屋さん」のキャスト。初心者向けにBFのレッスンをしてくれるという建前のお店で働いている。",
+         quote:"おかえりなさい。大事に、ゆっくり育ててあげるから、安心してね"},
+        {name:"カナエ", ruby:"KANAE", groups:["shop"], color:"#ff5a1f", star:"キャスト",
+         title:"ロック鍛冶屋",
+         meta:["ロックシティ"],
+         desc:"ロックシティの風俗店「ロック鍛冶屋」のキャスト。お店の売り文句は『ペニス、鍛えます！』。",
+         quote:"いらっしゃい！ あんたのペニス、ここでしっかり鍛えてやるよ！"},
+        {name:"シオネ", ruby:"SHIONE", groups:["shop"], color:"#00b7eb", star:"キャスト",
+         title:"うずしおマッサージ",
+         meta:["ミズノシティ"],
+         desc:"ミズノシティのマッサージ系風俗店「うずしおマッサージ」のキャスト。渦を模した独特の手技で身体をほぐしてくれる。",
+         quote:"お疲れさまです。うずしおマッサージで、奥までほぐしてあげますね"},
+        {name:"レイナ", ruby:"REINA", groups:["shop"], color:"#8b2ff7", star:"キャスト",
+         title:"BFTV局",
+         meta:["ミライシティ"],
+         desc:"ミライシティの「BFTV局」のキャスト。TV局とは名ばかりの風俗店で働いている。",
+         quote:"ようこそBFTV局へ。今夜の生放送、出演してみない？"},
+        {name:"ライカ", ruby:"RAIKA", groups:["shop"], color:"#e6b800", star:"キャスト",
+         title:"じゅうでんスポット",
+         meta:["イカヅチシティ"],
+         desc:"イカヅチシティの風俗施設「じゅうでんスポット」のキャスト。キャッチフレーズは『あなたのエネルギー充電しない？』。",
+         quote:"エネルギー、足りてる？ ライカがたっぷり充電してあげる♡"},
+        {name:"ギン", ruby:"GIN", groups:["shop"], color:"#2f3bff", star:"キャスト",
+         title:"ホスト『COLADA Group』",
+         meta:["フレグシティ"],
+         desc:"フレグシティの大人気ホスト店『COLADA Group』のキャスト。男性が少ないこの世界では珍しいお店で働くホスト。",
+         quote:"よく来たね、姫。今夜は俺が最高の一夜にしてあげるよ"},
+        {name:"セレス", ruby:"CELES", groups:["shop"], color:"#ff2e4d", star:"キャスト",
+         title:"おうじゃのしるし",
+         meta:["チャンプシティ"],
+         desc:"チャンプシティのハーレム系風俗店「おうじゃのしるし」のキャスト。王様気分が味わえるのが売りのお店。",
+         quote:"ようこそ、おうじゃのしるしへ。王様、今日は誰をお召しになりますか？"},
+        {name:"ホノカ", ruby:"HONOKA", groups:["shop"], color:"#ff6a00", star:"キャスト",
+         title:"溶岩石温泉郷",
+         meta:["ホムラシティ"],
+         desc:"ホムラシティの「溶岩石温泉郷」のキャスト。火山由来の地熱を活かした人気温浴で、実質的な風俗として扱われている。",
+         quote:"いらっしゃいませ、溶岩石温泉郷へ。ゆっくり温まっていってね"}
+      ];
+
+      var charGrid = document.getElementById("charGrid");
+      var filtersEl = document.getElementById("filters");
+
+      function groupOf(id){ for (var i=0;i<GROUPS.length;i++) if (GROUPS[i].id===id) return GROUPS[i]; return null; }
+
+      /* 肖像画スペース : assets/portraits/<ruby小文字>.jpg を置けばそのまま表示される */
+      function portraitSlug(c){ return c.ruby.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,""); }
+      function portraitHTML(c, initials){
+        if (c.mystery){
+          return '<div class="portrait">' +
+            '<div class="mystery-ph"><span class="m-question" aria-hidden="true">？</span></div>' +
+            '</div>';
+        }
+        var slug = portraitSlug(c);
+        var hoverImg = c.hover ? '<img class="portrait-img portrait-hover-img" src="assets/portraits/' + slug + '-hover.jpg" alt="" loading="lazy" onerror="this.remove()" />' : '';
+        return '<div class="portrait' + (c.hover ? ' has-hover' : '') + '">' +
+          '<div class="portrait-ph" aria-hidden="true"><span class="ph-initial">' + initials + '</span><span class="ph-ruby">' + c.ruby + '</span><span class="ph-noimage">NO IMAGE</span></div>' +
+          '<img class="portrait-img" src="assets/portraits/' + slug + '.jpg" alt="' + c.name + ((window.L10N && L10N.t) ? L10N.t("portraitSuffix") : "の肖像画") + '" loading="lazy" onerror="this.style.display=\'none\'" />' +
+          hoverImg +
+          '<span class="portrait-band" aria-hidden="true"><span>PORTRAIT</span><span>' + c.ruby + '</span></span>' +
+          '</div>';
+      }
+      function quoteHTML(c){
+        if (c.quotes) return c.quotes.map(function(q){ return '<div class="quote"><span class="qname">' + q.name + '</span>「' + q.line + '」</div>'; }).join("");
+        var qo = (window.L10N && L10N.t) ? L10N.t("quoteOpen") : "「";
+        var qc = (window.L10N && L10N.t) ? L10N.t("quoteClose") : "」";
+        return c.quote ? '<div class="quote">' + qo + c.quote + qc + '</div>' : '';
+      }
+
+      function renderChars(){
+      charGrid.innerHTML = "";
+      GROUPS.forEach(function(g){
+        var head = document.createElement("div");
+        head.className = "group-label reveal" + (g.id === "shop" ? " subdued" : "");
+        head.id = "ghead-" + g.id;
+        head.style.setProperty("--gl", g.color);
+        head.innerHTML = '<span class="gl-tag">' + ((window.L10N && L10N.groupLabel) ? L10N.groupLabel(g.id) : g.label) + '</span>';
+        charGrid.appendChild(head);
+
+        /* 風俗店キャストは控えめに：密なサブグリッドへ小さなカードで並べる */
+        var target = charGrid;
+        if (g.id === "shop"){
+          target = document.createElement("div");
+          target.className = "chars-compact reveal";
+          target.id = "shopWrap";
+          charGrid.appendChild(target);
+        }
+
+        CHARAS.filter(function(c){ return c.groups[0] === g.id; }).forEach(function(rawc, i){
+          var c = (window.L10N && L10N.char) ? L10N.char(rawc, CHARAS.indexOf(rawc)) : rawc;
+          var el = document.createElement("article");
+          el.className = "chara reveal" + (c.mystery ? " mystery" : "") + (g.id === "shop" ? " mini" : "");
+          el.dataset.groups = c.groups.join(" ");
+          el.style.setProperty("--ac", c.color);
+          el.style.transitionDelay = (i % 4) * 50 + "ms";
+          var initials = rawc.name.slice(0,2);
+          if (g.id === "shop"){
+            /* 風俗店キャストは肖像・名前・店名・場所の4点だけ */
+            var shopName = rawc.name === "ギン" ? "COLADA Group" : c.title;
+            el.innerHTML =
+              portraitHTML(c, initials) +
+              '<h3>' + c.name + '<small>' + c.ruby + '</small></h3>' +
+              '<div class="shop-name">' + shopName + '</div>' +
+              '<div class="shop-place">' + c.meta[0] + '</div>';
+          } else {
+            el.innerHTML =
+              portraitHTML(c, initials) +
+              '<h3>' + c.name + '<small>' + c.ruby + '</small></h3>' +
+              '<p class="title">' + c.title + '</p>' +
+              '<div class="meta"><span class="star">★ ' + c.star + '</span>' +
+                c.meta.map(function(m){ return '<span>' + m + '</span>'; }).join("") + '</div>' +
+              '<p>' + c.desc + '</p>' +
+              quoteHTML(c);
+          }
+          target.appendChild(el);
+        });
+      });
+      /* ホバー切替肖像：タップでもトグルできるように（モバイル対応） */
+      charGrid.querySelectorAll(".portrait.has-hover").forEach(function(p){
+        p.addEventListener("click", function(){
+          var card = p.closest(".chara");
+          var wasOn = card.classList.contains("tap-on");
+          charGrid.querySelectorAll(".chara.tap-on").forEach(function(x){ x.classList.remove("tap-on"); });
+          if (!wasOn) card.classList.add("tap-on");
+        });
+      });
+      }
+      renderChars();
+      /* ---- filter ---- */
+      function buildFilters(){
+      filtersEl.innerHTML = "";
+      var filterDefs = [{id:"all", label:(window.L10N && L10N.t) ? L10N.t("filterAll") : "すべて"}].concat(GROUPS.map(function(g){ return {id:g.id, label:(window.L10N && L10N.groupLabel) ? L10N.groupLabel(g.id) : g.label}; }));
+      filterDefs.forEach(function(f, idx){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = f.label;
+        if (idx === 0) b.className = "on";
+        b.setAttribute("aria-pressed", idx === 0 ? "true" : "false");
+        b.addEventListener("click", function(){
+          filtersEl.querySelectorAll("button").forEach(function(x){ x.classList.remove("on"); x.setAttribute("aria-pressed","false"); });
+          b.classList.add("on"); b.setAttribute("aria-pressed","true");
+          applyFilter(f.id);
+        });
+        filtersEl.appendChild(b);
+      });
+      }
+      buildFilters();
+      function applyFilter(id){
+        charGrid.querySelectorAll(".chara").forEach(function(card){
+          var show = id === "all" || card.dataset.groups.split(" ").indexOf(id) !== -1;
+          card.classList.toggle("hide", !show);
+          if (show){ card.classList.add("in"); }
+        });
+        charGrid.querySelectorAll(".group-label").forEach(function(h){
+          var gid = h.id.replace("ghead-","");
+          var anyVisible = false;
+          charGrid.querySelectorAll(".chara").forEach(function(card){
+            if (!card.classList.contains("hide") && card.dataset.groups.split(" ").indexOf(gid) !== -1) anyVisible = true;
+          });
+          h.classList.toggle("hide", id !== "all" && !anyVisible);
+          if (id === "all") h.classList.remove("hide");
+        });
+        var shopWrap = document.getElementById("shopWrap");
+        if (shopWrap){
+          var anyShop = false;
+          shopWrap.querySelectorAll(".chara").forEach(function(card){
+            if (!card.classList.contains("hide")) anyShop = true;
+          });
+          shopWrap.classList.toggle("hide", !anyShop);
+        }
+      }
+
+      /* ---- scroll reveal ---- */
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+        });
+      }, {threshold: 0.12});
+      document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+    </script>
+    <script>
+      /* ---- top jump nav : group buttons reset the filter so the target is visible ---- */
+      (function(){
+        var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        function resetFilterToAll(){
+          if (typeof applyFilter === "function") applyFilter("all");
+          var btns = document.querySelectorAll("#filters button");
+          btns.forEach(function(b, i){
+            b.classList.toggle("on", i === 0);
+            b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+          });
+        }
+        document.querySelectorAll(".top-nav a").forEach(function(a){
+          a.addEventListener("click", function(e){
+            var hash = a.getAttribute("href");
+            if (!hash || hash.charAt(0) !== "#") return;
+            var target = document.querySelector(hash);
+            if (!target) return;
+            e.preventDefault();
+            if (a.hasAttribute("data-group")) resetFilterToAll();
+            target.classList.add("in");
+            setTimeout(function(){
+              target.scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block: "start"});
+            }, 30);
+          });
+        });
+      })();
+    </script>
+    <script>
+      /* ================= I18N : language gate + full translation ================= */
+      var I18N_UI = {
+        ja:{htmlLang:"ja", title:"BFアドベンチャー｜作品・キャラクター紹介", langLabel:"言語 / Language",
+          filterAll:"すべて", leaderPrefix:"リーダー：", startTown:"はじまりの街", portraitSuffix:"の肖像画", quoteOpen:"「", quoteClose:"」",
+          badge:'CaveDuck <em>AI</em>チャット作品',
+          catch:'イかせ合いで勝敗を決めるスポーツ<mark>「バトルファック」</mark>が<br />国民的競技の世界を旅する、RPG風アドベンチャー！',
+          sub:"19歳になったら旅に出るのが当たり前の世界。ジムを巡ってバッジを集め、ライバルと競い、謎の組織「RF団」の影を追いながら、目指すはドトー地方の頂点――チャンピオン！",
+          cta:"CaveDuckで遊ぶ", stat1:"都市を冒険", stat2:"ランク制", stat3:"登場キャラ", stat4:"ジムバッジ",
+          ticker:"★ BATTLE FUCK ADVENTURE ★ ドトー地方へようこそ！ ★ ジムバッジを集めてチャンピオンを目指せ！ ★ ライバルは常に一歩先を行く…！ ★ BATTLE FUCK ADVENTURE ★ ドトー地方へようこそ！ ★ ジムバッジを集めてチャンピオンを目指せ！ ★ ライバルは常に一歩先を行く…！ ★ ",
+          navWorld:'世界観・ルール<span class="tn-arrow" aria-hidden="true">▼</span>', navCities:'10都市マップ<span class="tn-arrow" aria-hidden="true">▼</span>',
+          navRival:'ライバル<span class="tn-arrow" aria-hidden="true">▼</span>', navLeader:'BFリーダー<span class="tn-arrow" aria-hidden="true">▼</span>',
+          navChampion:'チャンピオン<span class="tn-arrow" aria-hidden="true">▼</span>', navRf:'RF団<span class="tn-arrow" aria-hidden="true">▼</span>',
+          navFighter:'一般バトルファッカー<span class="tn-arrow" aria-hidden="true">▼</span>', navShop:'風俗店キャスト<span class="tn-arrow" aria-hidden="true">▼</span>',
+          navPlay:'色んな遊び方<span class="tn-arrow" aria-hidden="true">▼</span>', navHowto:'遊び方のコツ<span class="tn-arrow" aria-hidden="true">▼</span>',
+          worldH2:"世界観とBFルール",
+          worldLead:"舞台はドトー地方。この世界では「バトルファック（BF）」が世界中で流行する超人気スポーツで、政府公認の国家プロジェクトとして管理されている国民的競技です。",
+          bfH3:"バトルファック（BF）とは",
+          bfP:"男女が互いにイかせ合うことで勝者を決めるスポーツ。暴力は禁止。行う者は「バトルファッカー」と呼ばれ、街のいたる所にBF専用スペース（BFエリア）が設けられています。勝者は相手の所持金の半分を得られ、敗者は快楽によってしばらく動けなくなります。",
+          starH3:"☆（スター）ランク", starP:"実力は☆0〜☆8で表されます。協会公認ジムは全部で8つ。ジムリーダーに勝利するとジムバッジがもらえ、☆の数はバッジの所有数とイコール。8個すべて集めれば、チャンピオンシップへの出場資格が得られます。",
+          journeyH3:"旅の目的", journeyP:"この世界の若者は19歳を迎えるとBFの旅に出るのが一般的。ジム挑戦で☆を上げるもよし、色んな人と出会って人間的に成長するもよし。特別なノルマはない、自由な冒険が待っています。冒険の始まりはココカラタウン！",
+          battleH3:"試合の進み方", battleP:"ターン制コマンドバトル。技でHP（体力）とMP（精神力）を削り合い、どちらかを0にすれば決着。HPを削り切れば相手は絶頂し、MPを削り切れば相手は降参する。技は最大4つまで持てて、条件を満たすと放てる強力な「必殺技」が切り札になります。",
+          gaugeClimax:"絶頂", gaugeClimaxP:"快感技で体力を削り切られると、絶頂してしまう。",
+          gaugeSurrender:"降参", gaugeSurrenderP:"精神技で気力を削り切られると、戦う意志を失い降参する。",
+          ruleCasual:"<b>カジュアル</b>：先に相手を1回絶頂させると勝利。もっとも一般的なルール",
+          ruleFormal:"<b>フォーマル</b>：先に相手を2回絶頂させると勝利。公式試合・リーダー戦・チャンピオンシップのルール",
+          ruleDeath:"<b>デスマッチ</b>：気絶か降参でのみ決着。優劣を完全につけるアングラな戦い",
+          memoH3:"技と「メモ」", memoP:"技には快感技（HP攻撃）・精神技（MP攻撃）・複合技・補助技の4分類。ジムリーダーに勝つと「技のメモ」がもらえて、新しい技を覚えられます。「技のメモ」は一度使うと消えてしまう使いきりのアイテムで、使うと技を覚えられますが、その際は今覚えている技を一つ忘れる必要があります。",
+          ruleStatus:"<b>状態異常</b>：発情・混乱・魅了・脱力・羞恥など、駆け引きが勝敗を分ける",
+          ruleItem:"<b>アイテム</b>：性的なアイテムは1試合につき各自1つまで使用OK",
+          ruleMemo:"<b>メモ</b>：技のメモは使うと技を覚えられる使いきりのアイテムで、一度使うと消えてしまう。覚える際は今覚えている技を一つ忘れる必要がある（技枠は最大4つ）。メモは特定の相手とのプレイや対戦などで手に入ることがある",
+          rfH3:"RF団", rfP:"RFとは『Real Fuck』の略。BF協会が管理する公明正大なバトルファックを否定し、『原始的で抑圧されない自由なFUCKこそが全て』と説く革命組織。その大目標は、賛同者を増やすこと、そして希少な存在である男性をRF団で独占すること。男性は色仕掛けと快楽で堕とされ、団に依存させられて管理されるという。RF団との戦いは公式戦とは別物で、暴力・違法薬物・アイテム何でもありの『REAL FUCK』ルールで行われる。MPをゼロにした方の勝ちだが、性的な後遺症や性癖の悪化が残る危険な戦いだ。各地で暗躍を続けており、トップであるボスの行方は現在不明。",
+          citiesH2:"ドトー地方・10都市マップ", citiesLead:"10の都市と8つのバッジ。各都市のジムリーダーを倒してバッジを集めよう。ニノシティのジムリーダーだけは、なぜか不在で謎のまま……。",
+          mapCaption:'<span class="map-tag">DOTŌ REGION</span>ドトー地方 全体マップ<small>1〜6番ロードと船便が、10の都市を結んでいます。</small>',
+          landmark1:"⛰️ イカリマウンテン", landmark2:"🎥 イルミナスタジオ（イカヅチシティ／BTuber御用達の配信スタジオ）", landmark3:"🏟️ チャンプコロシアム（チャンプシティ）",
+          charsH2:"キャラクター紹介", charsLead:"旅の途中で出会う、個性豊かなバトルファッカーたち。グループボタンで絞り込み表示ができます。",
+          playH2:"色んな遊び方", playLead:"ジム巡りだけが旅じゃない。ドトー地方には、バトルの合間に楽しめる遊びや施設がいろいろあります。",
+          fkH3:"BF王者ファックキング！", fkP:"ゲームセンターで遊べるトレーディングカードアーケードゲーム。心（パー）・技（チョキ）・体（グー）の三すくみで戦います。レアリティはC／UC／R／SR／URの5段階で、著名人のキャラカードも存在し、高レアカードは高値で取引されます。ニノシティのゲームセンター「2NO」では、初級大会が定期開催されています。ミライシティのゲームセンターでもプレイできます。",
+          showH3:"みせもの小屋", showP:"チャンプシティにある小屋。世にも珍しいスライム娘「スラみ」が見世物になっています。本人が望んでいるので、放置されているらしい……。",
+          customH3:"技のカスタマイズ", customP:"技の三姉妹の家では、技を育てることができます。ただし、それぞれに代償があるのでご注意を。",
+          customLi1:"<b>ミライシティ・胡散臭い家（イーナ）</b>：技枠の追加", customLi2:"<b>フレグシティ・合体した家（ニーナ）</b>：技やメモの合成", customLi3:"<b>リーフシティ・怪しい家（ミーナ）</b>：技の強化",
+          infoH3:"情報収集", infoP:"匿名掲示板やSNSのような情報プラットフォーム。ジムリーダーやRF団の噂まで、様々な書き込みがあります。ただし核心的な情報は統制されていて、出回ることはありません。",
+          ejacH3:"射精大会", ejacP:"ホムラシティで開かれる、射精の美しさを競う成人男性向けの大会。制限時間の中で、技術と芸術性が審査員に採点されます。優勝者には「白銀杯」が授与されます。",
+          howtoH2:"遊び方のコツ", howtoLead:"AIチャット形式のRPG。コマンドを選んで行動するだけでも物語は進みますが、ちょっとした工夫でバトルの幅が大きく広がります。",
+          step1H3:"コマンドで行動しよう", step1P:"自由に行動できる場面ではコマンドが表示されます。「街を移動する」で次の街へ。まずはココカラタウンから旅立とう！",
+          cmd1:"移動", cmd2:"探索", cmd3:"依頼（金稼ぎ）", cmd4:"交流", cmd5:"情報収集", cmd6:"ダイジェスト（戦闘用）",
+          step2H3:"行動は細かく指定するのがコツ", step2P:"そのままでも試合は進みますが、愛撫なら「どこをどう愛撫するのか」まで指定すると効果が大きく変わります。具体性こそが上級者への近道！",
+          step3H3:"技は「使い方」が勝負", step3P:"技は強力ですが限定的なものも多く、タイミングが重要。たとえば「つつく」は指で性感帯をつつくことも、ペニスで膣内をつつくこともできる。「かいりき」は押さえつけにも、拘束から逃げるのにも使える。言葉遊びが戦力の幅を広げます！",
+          step4H3:"バッジを集めて、頂点へ", step4P:"ジムリーダーを倒して技のメモとバッジを集め、☆を上げていこう。バッジ8個でチャンピオンシップ出場！ 決勝で待つ現チャンピオンに勝てば、ドトー地方の頂点です。",
+          closingLine:"さあ、<mark>冒険</mark>を始めよう！",
+          footer:"『BFアドベンチャー』はCaveDuckで公開中のAIチャット作品です。<br />※キャラクターのビジュアルは順次追加予定です。"},
+        en:{htmlLang:"en", title:"BF Adventure | About the Work & Characters", langLabel:"Language",
+          filterAll:"All", leaderPrefix:"Leader: ", startTown:"The starting town", portraitSuffix:" portrait", quoteOpen:"“", quoteClose:"”",
+          badge:'A CaveDuck <em>AI</em> Chat Work',
+          catch:'An RPG-style adventure through a world where <mark>“Battle Fuck”</mark> — the sport of making each other climax to win —<br />is the national pastime!',
+          sub:"In this world, setting out on a journey at 19 is just what you do. Tour the gyms, collect badges, race your rival, and chase the shadow of the mysterious organization “Team RF” — all the way to the top of the Dotō Region: Champion!",
+          cta:"Play on CaveDuck", stat1:"Cities to explore", stat2:"Star ranks", stat3:"Characters", stat4:"Gym badges",
+          ticker:"★ BATTLE FUCK ADVENTURE ★ Welcome to the Dotō Region! ★ Collect gym badges and aim for Champion! ★ Your rival is always one step ahead…! ★ BATTLE FUCK ADVENTURE ★ Welcome to the Dotō Region! ★ Collect gym badges and aim for Champion! ★ Your rival is always one step ahead…! ★ ",
+          navWorld:'World & Rules<span class="tn-arrow" aria-hidden="true">▼</span>', navCities:'10-City Map<span class="tn-arrow" aria-hidden="true">▼</span>',
+          navRival:'Rival<span class="tn-arrow" aria-hidden="true">▼</span>', navLeader:'BF Leaders<span class="tn-arrow" aria-hidden="true">▼</span>',
+          navChampion:'Champion<span class="tn-arrow" aria-hidden="true">▼</span>', navRf:'Team RF<span class="tn-arrow" aria-hidden="true">▼</span>',
+          navFighter:'Battle Fuckers<span class="tn-arrow" aria-hidden="true">▼</span>', navShop:'Brothel Cast<span class="tn-arrow" aria-hidden="true">▼</span>',
+          navPlay:'More Ways to Play<span class="tn-arrow" aria-hidden="true">▼</span>', navHowto:'How to Play<span class="tn-arrow" aria-hidden="true">▼</span>',
+          worldH2:"World & BF Rules",
+          worldLead:"The stage is the Dotō Region. Here, “Battle Fuck (BF)” is a wildly popular sport played all over the world — a national competition run as a government-sanctioned project.",
+          bfH3:"What Is Battle Fuck (BF)?",
+          bfP:"A sport where men and women decide the winner by making each other climax. Violence is banned. Its players are called “Battle Fuckers,” and BF-only spaces (BF Areas) are set up all over town. The winner takes half of the loser's money, and the loser is left unable to move for a while, overwhelmed by pleasure.",
+          starH3:"☆ (Star) Ranks", starP:"Skill is shown from ☆0 to ☆8. There are 8 association-certified gyms in total. Beat a Gym Leader to earn a gym badge — your ☆ count equals your badge count. Collect all 8 and you qualify for the Championship.",
+          journeyH3:"The Journey's Purpose", journeyP:"In this world, young people normally set out on a BF journey when they turn 19. Raise your ☆ by challenging gyms, or meet all kinds of people and grow as a person. There is no set quota — a free adventure awaits. It all begins in Kokokara Town!",
+          battleH3:"How Matches Work", battleP:"Turn-based command battles. Moves chip away at HP (stamina) and MP (willpower) — bring either one to 0 to finish the match. Drain HP and your opponent climaxes; drain MP and they surrender. You can carry up to 4 moves, and powerful “finishers” that unlock under the right conditions are your trump card.",
+          gaugeClimax:"CLIMAX", gaugeClimaxP:"If pleasure moves drain your stamina completely, you climax.",
+          gaugeSurrender:"SURRENDER", gaugeSurrenderP:"If mental moves drain your will completely, you lose the will to fight and surrender.",
+          ruleCasual:"<b>Casual</b>: First to make the opponent climax once wins. The most common ruleset.",
+          ruleFormal:"<b>Formal</b>: First to make the opponent climax twice wins. Used in official matches, Leader battles, and the Championship.",
+          ruleDeath:"<b>Deathmatch</b>: Settled only by knockout or surrender. An underground fight that decides superiority completely.",
+          memoH3:"Moves & “Memos”", memoP:"Moves come in 4 types: pleasure moves (HP attacks), mental moves (MP attacks), hybrid moves, and support moves. Beat a Gym Leader and you receive a “Move Memo” that teaches you a new move. A Move Memo is a single-use item that disappears once used — and learning the new move means forgetting one move you already know.",
+          ruleStatus:"<b>Status effects</b>: Arousal, confusion, charm, weakness, embarrassment and more — mind games decide the winner",
+          ruleItem:"<b>Items</b>: Each side may use up to 1 sexual item per match",
+          ruleMemo:"<b>Memos</b>: A Move Memo is a single-use item that teaches you a move and disappears once used. Learning it means forgetting one move you know (you can hold up to 4 moves). Memos can also be earned through play or matches with certain opponents",
+          rfH3:"Team RF", rfP:"RF stands for “Real Fuck.” A revolutionary organization that rejects the fair, association-run Battle Fuck and preaches that “primitive, unsuppressed, free FUCK is everything.” Its great goals: win more followers — and monopolize the region's rare men for Team RF. Men are said to be corrupted through seduction and pleasure, made dependent on the team, and kept under its control. Battles with Team RF are separate from official matches, fought under “REAL FUCK” rules where violence, illegal drugs, and any items go. Whoever reduces the other's MP to zero wins — but it is a dangerous fight that can leave sexual aftereffects and worsened fetishes. They operate in the shadows across the region, and the whereabouts of their boss remain unknown.",
+          citiesH2:"Dotō Region — 10-City Map", citiesLead:"10 cities and 8 badges. Defeat each city's Gym Leader and collect them all. Only Nino City's Gym Leader is, for some reason, absent — and a complete mystery……",
+          mapCaption:'<span class="map-tag">DOTŌ REGION</span>Full Map of the Dotō Region<small>Roads 1–6 and ferry routes connect the 10 cities.</small>',
+          landmark1:"⛰️ Ikari Mountain", landmark2:"🎥 Illumina Studio (Ikazuchi City / the streaming studio for BTubers)", landmark3:"🏟️ Champ Colosseum (Champ City)",
+          charsH2:"Characters", charsLead:"The colorful Battle Fuckers you'll meet on your journey. Use the group buttons to filter the list.",
+          playH2:"More Ways to Play", playLead:"Gym touring isn't the whole journey. The Dotō Region is full of games and facilities to enjoy between battles.",
+          fkH3:"BF King: Fuck King!", fkP:"A trading-card arcade game you can play at game centers. Battle with a rock-paper-scissors triangle of Heart (paper), Technique (scissors), and Body (rock). Rarity comes in 5 tiers — C / UC / R / SR / UR — and character cards of famous people exist, with high-rarity cards trading at high prices. At “2NO,” the game center in Nino City, beginner tournaments are held regularly. You can also play at the game center in Mirai City.",
+          showH3:"The Freak Show Hut", showP:"A hut in Champ City. The exceedingly rare slime girl “Surami” is on display there. Apparently she wants to be, so everyone just leaves her be……",
+          customH3:"Move Customization", customP:"At the homes of the three Move Sisters, you can raise and reshape your moves. But beware — each sister's help comes at a price.",
+          customLi1:"<b>Mirai City — The Shady House (Iina)</b>: Adds a move slot", customLi2:"<b>Furegu City — The Fusion House (Niina)</b>: Fuses moves and memos", customLi3:"<b>Leaf City — The Suspicious House (Miina)</b>: Powers up a move",
+          infoH3:"Gathering Information", infoP:"An information platform like an anonymous forum or social media. All kinds of posts, from Gym Leader gossip to rumors about Team RF. But truly crucial information is controlled — and never leaks out.",
+          ejacH3:"The Ejaculation Contest", ejacP:"A contest held in Homura City for adult men, competing in the beauty of ejaculation. Within the time limit, technique and artistry are scored by judges. The winner receives the “Silver Cup.”",
+          howtoH2:"How to Play", howtoLead:"An RPG in AI-chat form. The story moves forward just by picking commands — but a few tricks will greatly widen your battle options.",
+          step1H3:"Act with Commands", step1P:"When you can act freely, commands are displayed. Use “Move” to head to the next town. First, set out from Kokokara Town!",
+          cmd1:"Move", cmd2:"Explore", cmd3:"Quests (earn money)", cmd4:"Socialize", cmd5:"Gather info", cmd6:"Digest (for battles)",
+          step2H3:"Detail Is the Trick", step2P:"Matches will proceed either way, but with caresses, specifying exactly where and how changes the effect dramatically. Specificity is the shortcut to mastery!",
+          step3H3:"Moves Are Won by How You Use Them", step3P:"Moves are powerful but often situational, so timing matters. “Poke,” for example, can poke an erogenous zone with a finger — or poke inside with a penis. “Brute Strength” can pin someone down, or break free of a hold. Wordplay widens your arsenal!",
+          step4H3:"Collect Badges, Reach the Top", step4P:"Defeat Gym Leaders to collect Move Memos and badges, and raise your ☆. With 8 badges, you're in the Championship! Beat the reigning Champion waiting in the final, and you stand at the top of the Dotō Region.",
+          closingLine:"Now, let's start the <mark>adventure</mark>!",
+          footer:"“BF Adventure” is an AI chat work published on CaveDuck.<br />*Character visuals will be added over time."}
+      };
+      I18N_UI.ko = {htmlLang:"ko", title:"BF 어드벤처 | 작품·캐릭터 소개", langLabel:"언어 / Language",
+        filterAll:"전부", leaderPrefix:"리더: ", startTown:"시작의 마을", portraitSuffix:"의 초상", quoteOpen:"「", quoteClose:"」",
+        badge:'CaveDuck <em>AI</em>챗 작품',
+        catch:'서로 느끼게 해서 승패를 가르는 스포츠 <mark>「배틀 퍽」</mark>이<br />국민 경기인 세계를 여행하는 RPG풍 어드벤처!',
+        sub:"19살이 되면 여행을 떠나는 것이 당연한 세계. 체육관을 돌며 배지를 모으고, 라이벌과 경쟁하고, 수수께끼의 조직 「RF단」의 그림자를 쫓으며, 목표는 도토 지방의 정점――챔피언!",
+        cta:"CaveDuck에서 플레이", stat1:"개 도시를 모험", stat2:"랭크제", stat3:"등장 캐릭터", stat4:"체육관 배지",
+        ticker:"★ BATTLE FUCK ADVENTURE ★ 도토 지방에 잘 왔어! ★ 체육관 배지를 모아 챔피언을 노려라! ★ 라이벌은 항상 한 발 앞서 간다…! ★ BATTLE FUCK ADVENTURE ★ 도토 지방에 잘 왔어! ★ 체육관 배지를 모아 챔피언을 노려라! ★ 라이벌은 항상 한 발 앞서 간다…! ★ ",
+        navWorld:'세계관·룰<span class="tn-arrow" aria-hidden="true">▼</span>', navCities:'10개 도시 맵<span class="tn-arrow" aria-hidden="true">▼</span>',
+        navRival:'라이벌<span class="tn-arrow" aria-hidden="true">▼</span>', navLeader:'BF 리더<span class="tn-arrow" aria-hidden="true">▼</span>',
+        navChampion:'챔피언<span class="tn-arrow" aria-hidden="true">▼</span>', navRf:'RF단<span class="tn-arrow" aria-hidden="true">▼</span>',
+        navFighter:'일반 배틀 퍼커<span class="tn-arrow" aria-hidden="true">▼</span>', navShop:'풍속점 캐스트<span class="tn-arrow" aria-hidden="true">▼</span>',
+        navPlay:'다양한 놀이법<span class="tn-arrow" aria-hidden="true">▼</span>', navHowto:'플레이 팁<span class="tn-arrow" aria-hidden="true">▼</span>',
+        worldH2:"세계관과 BF 룰",
+        worldLead:"무대는 도토 지방. 이 세계에서는 「배틀 퍽(BF)」이 전 세계에서 유행하는 초인기 스포츠로, 정부 공인 국가 프로젝트로 관리되는 국민 경기입니다.",
+        bfH3:"배틀 퍽(BF)이란",
+        bfP:"남녀가 서로를 느끼게 해서 승자를 가리는 스포츠. 폭력은 금지. 하는 사람은 「배틀 퍼커」라 불리며, 마을 곳곳에 BF 전용 공간(BF 에리어)이 마련되어 있습니다. 승자는 상대 소지금의 절반을 얻고, 패자는 쾌락 때문에 한동안 움직일 수 없게 됩니다.",
+        starH3:"☆(스타) 랭크", starP:"실력은 ☆0~☆8로 표시됩니다. 협회 공인 체육관은 총 8곳. 체육관 리더에게 승리하면 체육관 배지를 받고, ☆의 수는 배지 보유 수와 같습니다. 8개를 모두 모으면 챔피언십 출전 자격을 얻을 수 있습니다.",
+        journeyH3:"여행의 목적", journeyP:"이 세계의 젊은이들은 19살이 되면 BF 여행을 떠나는 것이 일반적. 체육관 도전으로 ☆을 올려도 좋고, 다양한 사람을 만나 인간적으로 성장해도 좋다. 특별한 노르마는 없는, 자유로운 모험이 기다리고 있습니다. 모험의 시작은 코코카라 타운!",
+        battleH3:"시합의 진행 방식", battleP:"턴제 커맨드 배틀. 기술로 HP(체력)와 MP(정신력)를 깎아, 어느 한쪽을 0으로 만들면 결착. HP를 다 깎으면 상대는 절정하고, MP를 다 깎으면 상대는 항복합니다. 기술은 최대 4개까지 가질 수 있고, 조건을満た으면 쓸 수 있는 강력한 「필살기」가 비장의 카드입니다.",
+        gaugeClimax:"절정", gaugeClimaxP:"쾌감 기술로 체력을 다 깎이면 절정해 버린다.",
+        gaugeSurrender:"항복", gaugeSurrenderP:"정신 기술로 기력을 다 깎이면 싸울 의지를 잃고 항복한다.",
+        ruleCasual:"<b>캐주얼</b>: 먼저 상대를 1회 절정시키면 승리. 가장 일반적인 룰",
+        ruleFormal:"<b>포멀</b>: 먼저 상대를 2회 절정시키면 승리. 공식 시합·리더전·챔피언십의 룰",
+        ruleDeath:"<b>데스매치</b>: 기절이나 항복으로만 결착. 우열을 완전히 가리는 언더그라운드 싸움",
+        memoH3:"기술과 「메모」", memoP:"기술에는 쾌감 기술(HP 공격)·정신 기술(MP 공격)·복합 기술·보조 기술의 4분류. 체육관 리더에게 이기면 「기술 메모」를 받아 새로운 기술을 배울 수 있습니다. 「기술 메모」는 한 번 쓰면 사라지는 일회용 아이템으로, 쓰면 기술을 배울 수 있지만, 그때는 지금 배우고 있는 기술 하나를 잊어야 합니다.",
+        ruleStatus:"<b>상태 이상</b>: 발정·혼란·매료·탈력·수치 등, 심리전이 승패를 가른다",
+        ruleItem:"<b>아이템</b>: 성적인 아이템은 1시합에 각자 1개까지 사용 OK",
+        ruleMemo:"<b>메모</b>: 기술 메모는 쓰면 기술을 배울 수 있는 일회용 아이템으로, 한 번 쓰면 사라진다. 배울 때는 지금 배우고 있는 기술 하나를 잊어야 한다(기술 슬롯은 최대 4개). 메모는 특정 상대와의 플레이나 대전 등으로 얻을 수 있다",
+        rfH3:"RF단", rfP:"RF란 『Real Fuck』의 약자. BF 협회가 관리하는 공명정대한 배틀 퍽을 부정하고, 『원시적이고 억압받지 않는 자유로운 FUCK이야말로 전부』라고 설파하는 혁명 조직. 그 대목표는 찬동자를 늘리는 것, 그리고 희소한 존재인 남성을 RF단이 독점하는 것. 남성은 유혹과 쾌락으로 타락시켜, 단에 의존하게 만들어 관리한다고 한다. RF단과의 싸움은 공식전과는 별개로, 폭력·불법 약물·아이템 무엇이든 가능한 『REAL FUCK』 룰로 치러진다. MP를 0으로 만든 쪽이 승리하지만, 성적인 후유증이나 성벽 악화가 남을 수 있는 위험한 싸움이다. 각지에서 암약하고 있으며, 톱인 보스의 행방은 현재 불명.",
+        citiesH2:"도토 지방·10개 도시 맵", citiesLead:"10개의 도시와 8개의 배지. 각 도시의 체육관 리더를 쓰러뜨리고 배지를 모으자. 니노 시티의 체육관 리더만은 어째서인지 부재중으로 수수께끼인 채…….",
+        mapCaption:'<span class="map-tag">DOTŌ REGION</span>도토 지방 전체 맵<small>1~6번 도로와 배편이 10개의 도시를 잇고 있습니다.</small>',
+        landmark1:"⛰️ 이카리 마운틴", landmark2:"🎥 일루미나 스튜디오(이카즈치 시티 / BTuber들이 애용하는 방송 스튜디오)", landmark3:"🏟️ 챔프 콜로세움(챔프 시티)",
+        charsH2:"캐릭터 소개", charsLead:"여행 도중 만나는, 개성 넘치는 배틀 퍼커들. 그룹 버튼으로 필터링할 수 있습니다.",
+        playH2:"다양한 놀이법", playLead:"체육관 순례만이 여행은 아니다. 도토 지방에는 배틀 사이에 즐길 수 있는 놀이와 시설이 다양합니다.",
+        fkH3:"BF 왕자 퍽킹!", fkP:"게임 센터에서 즐길 수 있는 트레이딩 카드 아케이드 게임. 마음(보)·기술(가위)·몸(주먹)의 삼자 대결로 싸웁니다. 레어리티는 C/UC/R/SR/UR의 5단계로, 유명인의 캐릭터 카드도 존재하며, 고레어 카드는 고가에 거래됩니다. 니노 시티의 게임 센터 「2NO」에서는 초급 대회가 정기 개최됩니다. 미라이 시티의 게임 센터에서도 플레이할 수 있습니다.",
+        showH3:"구경거리 오두막", showP:"챔프 시티에 있는 오두막. 세상에 드문 슬라임 소녀 「스라미」가 구경거리가 되고 있습니다. 본인이 원하고 있어서, 방치되고 있는 듯…….",
+        customH3:"기술 커스터마이즈", customP:"기술 세 자매의 집에서는 기술을 키울 수 있습니다. 단, 각각 대가가 있으니 주의하세요.",
+        customLi1:"<b>미라이 시티·수상한 집(이이나)</b>: 기술 슬롯 추가", customLi2:"<b>프레그 시티·합체한 집(니이나)</b>: 기술과 메모의 합성", customLi3:"<b>리프 시티·괴상한 집(미이나)</b>: 기술 강화",
+        infoH3:"정보 수집", infoP:"익명 게시판이나 SNS 같은 정보 플랫폼. 체육관 리더나 RF단의 소문까지, 다양한 글이 있습니다. 단 핵심적인 정보는 통제되어, 나돌지 않습니다.",
+        ejacH3:"사정 대회", ejacP:"호무라 시티에서 열리는, 사정의 아름다움을 겨루는 성인 남성용 대회. 제한 시간 안에서 기술과 예술성이 심사위원에게 채점됩니다. 우승자에게는 「백은배」가 수여됩니다.",
+        howtoH2:"플레이 팁", howtoLead:"AI 채팅 형식의 RPG. 커맨드를 골라 행동하기만 해도 이야기는 진행되지만, 작은 궁리로 배틀의 폭이 크게 넓어집니다.",
+        step1H3:"커맨드로 행동하자", step1P:"자유롭게 행동할 수 있는 장면에서는 커맨드가 표시됩니다. 「마을 이동」으로 다음 마을로. 우선 코코카라 타운에서 떠나자!",
+        cmd1:"이동", cmd2:"탐색", cmd3:"의뢰(돈벌이)", cmd4:"교류", cmd5:"정보 수집", cmd6:"다이제스트(전투용)",
+        step2H3:"행동은 세밀하게 지정하는 것이 팁", step2P:"그대로 둬도 시합은 진행되지만, 애무라면 「어디를 어떻게 애무할 것인가」까지 지정하면 효과가 크게 달라집니다. 구체성이야말로 상급자로 가는 지름길!",
+        step3H3:"기술은 「사용법」이 승부", step3P:"기술은 강력하지만 한정적인 것도 많고, 타이밍이 중요합니다. 예를 들어 「찌르기」는 손가락으로 성감대를 찌를 수도, 페니스로 질 안을 찌를 수도 있다. 「괴력」은 눌러 붙잡는 데도, 구속에서 도망치는 데도 쓸 수 있다. 말장난이 전력의 폭을 넓힙니다!",
+        step4H3:"배지를 모아, 정점으로", step4P:"체육관 리더를 쓰러뜨리고 기술 메모와 배지를 모아, ☆을 올리자. 배지 8개로 챔피언십 출전! 결승에서 기다리는 현 챔피언에게 이기면, 도토 지방의 정점입니다.",
+        closingLine:"자, <mark>모험</mark>을 시작하자!",
+        footer:"『BF 어드벤처』는 CaveDuck에서 공개 중인 AI 채팅 작품입니다.<br />※캐릭터의 비주얼은 순차적으로 추가 예정입니다."};
+      I18N_UI.zh = {htmlLang:"zh-CN", title:"BF冒险｜作品·角色介绍", langLabel:"语言 / Language",
+        filterAll:"全部", leaderPrefix:"馆主：", startTown:"起始之镇", portraitSuffix:"的肖像", quoteOpen:"“", quoteClose:"”",
+        badge:'CaveDuck <em>AI</em>聊天作品',
+        catch:'在以让对方高潮来决胜负的运动<mark>“Battle Fuck”</mark>为国民竞技的世界中，<br />展开一场RPG风格的冒险！',
+        sub:"在这个世界里，19岁就踏上旅途是理所当然的事。巡游道馆、收集徽章、与劲敌竞争、追寻神秘组织“RF团”的影子——目标是多托地区的顶点：冠军！",
+        cta:"在CaveDuck游玩", stat1:"座城市等你冒险", stat2:"星级制度", stat3:"登场角色", stat4:"道馆徽章",
+        ticker:"★ BATTLE FUCK ADVENTURE ★ 欢迎来到多托地区！ ★ 收集道馆徽章，目标冠军！ ★ 劲敌总是领先一步…！ ★ BATTLE FUCK ADVENTURE ★ 欢迎来到多托地区！ ★ 收集道馆徽章，目标冠军！ ★ 劲敌总是领先一步…！ ★ ",
+        navWorld:'世界观·规则<span class="tn-arrow" aria-hidden="true">▼</span>', navCities:'10座城市地图<span class="tn-arrow" aria-hidden="true">▼</span>',
+        navRival:'劲敌<span class="tn-arrow" aria-hidden="true">▼</span>', navLeader:'BF馆主<span class="tn-arrow" aria-hidden="true">▼</span>',
+        navChampion:'冠军<span class="tn-arrow" aria-hidden="true">▼</span>', navRf:'RF团<span class="tn-arrow" aria-hidden="true">▼</span>',
+        navFighter:'普通Battle Fucker<span class="tn-arrow" aria-hidden="true">▼</span>', navShop:'风俗店演员<span class="tn-arrow" aria-hidden="true">▼</span>',
+        navPlay:'各种玩法<span class="tn-arrow" aria-hidden="true">▼</span>', navHowto:'玩法技巧<span class="tn-arrow" aria-hidden="true">▼</span>',
+        worldH2:"世界观与BF规则",
+        worldLead:"舞台是多托地区。在这个世界里，“Battle Fuck（BF）”是风靡全球的超人气运动，是由政府公认、作为国家项目管理的国民竞技。",
+        bfH3:"什么是Battle Fuck（BF）",
+        bfP:"由男女互相让对方高潮来决出胜者的运动。禁止暴力。从事者被称为“Battle Fucker”，城镇各处都设有BF专用空间（BF区域）。胜者可以获得败者所持金钱的一半，败者则会因快感而暂时动弹不得。",
+        starH3:"☆（星）等级", starP:"实力以☆0～☆8表示。协会公认的道馆共有8座。战胜道馆馆主即可获得道馆徽章，☆的数量与徽章持有数相同。集齐全部8枚，即可获得锦标赛的参赛资格。",
+        journeyH3:"旅行的目的", journeyP:"这个世界的年轻人到了19岁，一般都会踏上BF之旅。可以挑战道馆提升☆，也可以结识各种各样的人、在旅途中成长。没有特别的指标，等待着你的是一场自由的冒险。冒险的起点是可可卡拉镇！",
+        battleH3:"比赛的进行方式", battleP:"回合制指令战斗。用技能削减HP（体力）与MP（精神力），将任意一方降到0即可分出胜负。HP耗尽，对方就会高潮；MP耗尽，对方就会投降。技能最多可持有4个，满足条件时可释放的强力“必杀技”是王牌。",
+        gaugeClimax:"高潮", gaugeClimaxP:"被快感技能耗尽体力，就会高潮。",
+        gaugeSurrender:"投降", gaugeSurrenderP:"被精神技能耗尽气力，就会失去战意而投降。",
+        ruleCasual:"<b>休闲</b>：先让对方高潮1次者获胜。最常见的规则",
+        ruleFormal:"<b>正式</b>：先让对方高潮2次者获胜。正式比赛、馆主战与锦标赛的规则",
+        ruleDeath:"<b>死斗</b>：只能以昏厥或投降分出胜负。彻底分出优劣的地下战斗",
+        memoH3:"技能与“备忘录”", memoP:"技能分为快感技能（HP攻击）、精神技能（MP攻击）、复合技能、辅助技能4类。战胜道馆馆主可获得“技能备忘录”，学会新技能。“技能备忘录”是一次性道具，使用后即消失；使用它可以学会技能，但届时必须遗忘一个已学会的技能。",
+        ruleStatus:"<b>状态异常</b>：发情、混乱、魅惑、无力、羞耻等，心理博弈决定胜负",
+        ruleItem:"<b>道具</b>：每场比赛各自最多可使用1件情趣道具",
+        ruleMemo:"<b>备忘录</b>：技能备忘录是使用后可学会技能的一次性道具，用过即消失。学习时必须遗忘一个已学会的技能（技能栏最多4个）。备忘录有时可通过与特定对手的互动或对战获得",
+        rfH3:"RF团", rfP:"RF是“Real Fuck”的缩写。这是一个革命组织，否定由BF协会管理的光明正大的Battle Fuck，主张“原始、不受压抑的自由FUCK才是一切”。其宏大目标是增加赞同者，并将稀有的男性由RF团独占。据说男性会被诱惑与快感所堕落，被培养成依赖组织并受其管理。与RF团的战斗不同于正式比赛，采用暴力、违禁药物、道具无所不用的“REAL FUCK”规则。将对方MP降为零者获胜，但这是一场可能留下性方面后遗症与性癖恶化的危险战斗。他们在各地暗中活动，其首领——老大的行踪目前不明。",
+        citiesH2:"多托地区·10座城市地图", citiesLead:"10座城市与8枚徽章。打倒各城市的道馆馆主，收集徽章吧。唯独尼诺市的道馆馆主不知为何不在，至今仍是个谜……。",
+        mapCaption:'<span class="map-tag">DOTŌ REGION</span>多托地区 全图<small>1～6号道路与船运航线连接着10座城市。</small>',
+        landmark1:"⛰️ 伊卡里山", landmark2:"🎥 伊鲁米娜工作室（伊卡兹奇市／BTuber御用的直播工作室）", landmark3:"🏟️ 冠军竞技场（冠军市）",
+        charsH2:"角色介绍", charsLead:"旅途中会遇到的个性丰富的Battle Fucker们。可用分组按钮进行筛选显示。",
+        playH2:"各种玩法", playLead:"旅行不只有巡游道馆。多托地区有许多可在战斗间隙享受的玩法与设施。",
+        fkH3:"BF王者 Fuck King！", fkP:"可在游戏中心游玩的集换式卡牌街机游戏。以心（布）·技（剪刀）·体（石头）的三方相克对战。稀有度分为C／UC／R／SR／UR 5个等级，还有名人角色卡，高稀有度卡片交易价格不菲。在尼诺市的游戏中心“2NO”，定期举办初级大赛。在未来市的游戏中心也可以游玩。",
+        showH3:"展览小屋", showP:"位于冠军市的小屋。世间罕见的史莱姆娘“史拉米”在那里被展览。据说本人乐意如此，所以就被放任不管了……。",
+        customH3:"技能定制", customP:"在技能三姐妹的家中可以培养技能。不过，每位姐妹的帮助都有代价，请多加注意。",
+        customLi1:"<b>未来市·可疑之家（伊娜）</b>：增加技能栏", customLi2:"<b>弗雷格市·合体之家（妮娜）</b>：合成技能与备忘录", customLi3:"<b>利夫市·怪异之家（米娜）</b>：强化技能",
+        infoH3:"收集情报", infoP:"类似匿名论坛或社交媒体的情报平台。从道馆馆主到RF团的传闻，帖子五花八门。但核心情报受到管制，不会流出。",
+        ejacH3:"射精大赛", ejacP:"在霍姆拉市举办的、面向成年男性比拼射精之美的大赛。在限制时间内，技术与艺术性由评委打分。优胜者将被授予“白银杯”。",
+        howtoH2:"玩法技巧", howtoLead:"AI聊天形式的RPG。仅靠选择指令，故事也会推进，但稍加巧思，战斗的广度将大大提升。",
+        step1H3:"用指令行动吧", step1P:"在可以自由行动的场景中会显示指令。用“移动城镇”前往下一座城镇。首先从可可卡拉镇出发吧！",
+        cmd1:"移动", cmd2:"探索", cmd3:"委托（赚钱）", cmd4:"交流", cmd5:"收集情报", cmd6:"摘要（战斗用）",
+        step2H3:"行动要具体指定才是技巧", step2P:"即便不加指定，比赛也会推进，但如果是爱抚，具体指定“抚摸哪里、如何抚摸”，效果会大不相同。具体性正是通往高手的捷径！",
+        step3H3:"技能胜负在于“用法”", step3P:"技能虽强，但不少技能适用范围有限，时机至关重要。例如“戳”既可以用手指戳弄性感带，也可以用阴茎戳弄阴道内部。“怪力”既可用于压制，也可用于挣脱束缚。文字游戏能拓宽战力的幅度！",
+        step4H3:"收集徽章，登上顶点", step4P:"打倒道馆馆主，收集技能备忘录与徽章，提升☆吧。集齐8枚徽章即可参加锦标赛！战胜在决赛等待的现任冠军，你就是多托地区的顶点。",
+        closingLine:"来吧，开始<mark>冒险</mark>吧！",
+        footer:"《BF冒险》是在CaveDuck上公开的AI聊天作品。<br />※角色视觉图将陆续追加。"};
+      var GROUPS_I18N = {
+        en:{rival:"Rival", leader:"BF Leaders", champion:"Champion", rf:"Team RF", fighter:"Battle Fuckers", shop:"Brothel Cast"},
+        ko:{rival:"라이벌", leader:"BF 리더", champion:"챔피언", rf:"RF단", fighter:"일반 배틀 퍼커", shop:"풍속점 캐스트"},
+        zh:{rival:"劲敌", leader:"BF馆主", champion:"冠军", rf:"RF团", fighter:"普通Battle Fucker", shop:"风俗店演员"}
+      };
+      var CITIES_I18N = {
+        en:[
+          {name:"Kokokara Town", leader:"―", note:"The travelers' hometown. A quiet rural town on the frontier. Many set out on a Battle Fuck journey dreaming of the city."},
+          {name:"Nino City", leader:"Gym Leader absent", note:"A modest city. Facilities like the “2NO” shopping mall are well developed. A BF gym exists, but its Leader is absent — and a mystery."},
+          {name:"Rock City", leader:"Sui", note:"A mining town next to Ikari Mountain. The latest trends cast shadows over the old-fashioned streets. The town is split and feuding between preservationists and reformers over its landscape and traditions. A BF gym is here."},
+          {name:"Mizuno City", leader:"Shibuki", note:"A city thriving on water tourism. A famous production area for lotion. A cool, refreshing atmosphere. A BF gym is here."},
+          {name:"Ikazuchi City", leader:"Kiruru", note:"The city that manages the Dotō Region's energy. A glittering cityscape lit by lighting and illuminations powered by abundant electricity. Electric toy development is booming. A BF gym is here."},
+          {name:"Leaf City", leader:"Sae", note:"A city in harmony with nature. Surrounded by greenery yet never rustic — a stylish city especially popular with women. A BF gym is here."},
+          {name:"Mirai City", leader:"Misato", note:"The capital and most prosperous city in the Dotō Region. Cutting-edge tech, trends, and the BF Association headquarters all gather here. But the brighter the light, the deeper the shadow. A BF gym is here."},
+          {name:"Furegu City", leader:"Azami", note:"A city with a shady vibe. Casinos, luxury hotels, world-class shows, and gourmet food fuse into a glamorous city that never sleeps. A BF gym is here."},
+          {name:"Homura City", leader:"Akari", note:"A remote island surrounded by sea. Said to have formed from a dormant volcano's eruption, it puts great effort into tourism. A BF gym is here. It also hosts the “Ejaculation Contest,” a competition in the beauty of ejaculation."},
+          {name:"Champ City", leader:"Shiroe (Champion)", note:"A city lined with historic scenery like ancient Greece. A great colosseum holds regular tournaments, and once a year the world Battle Fuck tournament, the “BF Championship,” is held here."}
+        ],
+        ko:[
+          {name:"코코카라 타운", leader:"―", note:"여행자들의 출신지. 변방의 한적한 시골 마을. 도시를 꿈꾸며 배틀 퍽 여행을 떠나는 자도 많다."},
+          {name:"니노 시티", leader:"체육관 리더 부재", note:"소박한 도시. 쇼핑몰 「2NO」 등 시설도 충실. BF 체육관이 존재하지만, 리더는 부재중으로 수수께끼인 채."},
+          {name:"록 시티", leader:"스이", note:"이카리 마운틴에 인접해, 광업으로 번영하는 마을. 옛 정취의 거리에 최신 유행의 그림자. 마을의 경관과 전통을 둘러싸고 유지파와 혁신파로 나뉘어 다투고 있다. BF 체육관이 존재한다."},
+          {name:"미즈노 시티", leader:"시부키", note:"물과 관련된 관광업이 활발한 마을. 로션의 명산지. 시원한 분위기. BF 체육관이 존재한다."},
+          {name:"이카즈치 시티", leader:"키루루", note:"도토 지방의 에너지를 관리하는 마을. 풍부한 전력을 살린 라이팅과 일루미네이션으로 화려한 거리 풍경. 전동 장난감 개발이 활발. BF 체육관이 존재한다."},
+          {name:"리프 시티", leader:"사에", note:"자연과 조화를 이룬 도시. 자연에 둘러싸여 있으면서도 촌스러움을 느끼지 않게 하는, 세련되고 여성 인기가 높은 도시. BF 체육관이 존재한다."},
+          {name:"미라이 시티", leader:"미사토", note:"도토 지방에서 가장 번영한 수도. 최신 기술과 유행, BF 협회 본부 등 중심적인 것들이 모인다. 단 빛이 강한 곳일수록 어둠도 깊다. BF 체육관이 존재한다."},
+          {name:"프레그 시티", leader:"아자미", note:"수상한 느낌의 도시. 카지노, 고급 호텔, 세계적 쇼, 미식이 융합된, 24시간 잠들지 않는 화려한 마을. BF 체육관이 존재한다."},
+          {name:"호무라 시티", leader:"아카리", note:"바다에 둘러싸인 외딴섬. 휴화산의 분화로 생긴 섬이라고 하며, 관광에 힘을 쏟고 있다. BF 체육관이 존재한다. 사정의 아름다움을 겨루는 대회 「사정 대회」의 개최지이기도 하다."},
+          {name:"챔프 시티", leader:"시로에 (챔피언)", note:"고대 그리스 같은 역사적 경관이 늘어선 도시. 큰 콜로세움이 있어 대회가 정기 개최되고, 1년에 한 번 배틀 퍽의 세계 대회 『BF 챔피언십』이 열린다."}
+        ],
+        zh:[
+          {name:"可可卡拉镇", leader:"―", note:"旅行者们的故乡。边境的宁静乡村小镇。也有许多人怀揣着对城市的向往，踏上Battle Fuck之旅。"},
+          {name:"尼诺市", leader:"道馆馆主不在", note:"一座小有规模的城市。购物中心“2NO”等设施齐全。BF道馆存在，但馆主不在，至今成谜。"},
+          {name:"洛克市", leader:"丝伊", note:"与伊卡里山相邻、因矿业而繁荣的城镇。古朴的街景中透着最新潮流的影子。围绕城镇景观与传统，维护派与革新派分裂对立。BF道馆存在。"},
+          {name:"水野市", leader:"汐吹", note:"以水上观光业兴盛的城镇。润滑液的名产地。氛围清凉。BF道馆存在。"},
+          {name:"伊卡兹奇市", leader:"绮露露", note:"管理多托地区能源的城市。利用丰富的电力，灯光与彩灯装点出璀璨的街景。电动玩具的开发十分兴盛。BF道馆存在。"},
+          {name:"利夫市", leader:"佐惠", note:"与自然和谐共生的城市。虽被自然环绕却不显土气，时尚而深受女性欢迎。BF道馆存在。"},
+          {name:"未来市", leader:"美里", note:"多托地区最繁荣的主都。最新技术、潮流、BF协会总部等核心事物都汇聚于此。但光越强的地方，影也越深。BF道馆存在。"},
+          {name:"弗雷格市", leader:"阿扎米", note:"透着可疑气息的城市。赌场、高级酒店、世界级演出与美食融为一体，是24小时不眠的华丽都市。BF道馆存在。"},
+          {name:"霍姆拉市", leader:"阿卡莉", note:"被海环绕的离岛。据说是休眠火山喷发形成的岛屿，大力发展旅游业。BF道馆存在。也是比拼射精之美的“射精大赛”的举办地。"},
+          {name:"冠军市", leader:"希罗艾（冠军）", note:"遍布古希腊般历史景观的城市。有一座大型竞技场，定期举办大赛，每年举办一次Battle Fuck世界大赛“BF锦标赛”。"}
+        ]
+      };
+      var CHAR_I18N = {
+        en:[
+          {name:"Mist", title:"“Giant Killer”", star:"Always one step ahead", meta:["Childhood friend","Rival","Height 190cm"], desc:"The protagonist's childhood friend and greatest rival. Cool and composed, a gentle type whose expression rarely changes. She often crosses paths with you on the road and proposes a test of strength each time. Her skill is always one step ahead of the protagonist's.", quote:"Catch up to me anytime. I'll be waiting up ahead."},
+          {name:"Sui", title:"“Strong, but weak-willed”", star:"☆1", meta:["Rock City","Rookie Leader"], desc:"A rookie who has only just become Rock City's certified BF Gym Leader. Her talent as a Battle Fucker is extremely high, but she is incredibly lazy and weak-willed. She loves feeling good, and once she focuses, she can show astonishing talent.", quote:"If I got serious, it'd be over in no time, y'know?"},
+          {name:"Shibuki", title:"“Tomboy Bubble Princess”", star:"☆2", meta:["Mizuno City","Lotion user"], desc:"Mizuno City's certified BF Gym Leader. Bright, energetic, and quick to befriend anyone — a sunny personality. Her unique lotion-based battle style was born from her originality and playfulness. The town's favorite.", quote:"The spray's rising! Can you withstand my torrent?"},
+          {name:"Kiruru", title:"“Flashing Inventor”", star:"☆3", meta:["Ikazuchi City","Inventor"], desc:"The young Leader of Ikazuchi City's certified BF gym. A genius inventor of adult goods, skilled at tricky tactics using her own creations. Always hunting for new stimulation and invention ideas — the city's idol.", quote:"Boredom is the enemy! Give me some new stimulation!"},
+          {name:"Sae", title:"“A quiet flower hiding heat”", star:"☆4", meta:["Leaf City","Prodigy"], desc:"Leaf City's certified BF Gym Leader. A prodigy who became a Leader while young. Normally soft-spoken, she barely reacts to anything done to her, as if she feels almost nothing — famous for breaking challengers' spirits.", quote:"Oh my. What a strong little weakling you are."},
+          {name:"Misato", title:"“Queen who sees the future”", star:"☆5", meta:["Mirai City","Mind reading","White mesh streak"], desc:"Leader of Mirai City's certified BF gym. A powerhouse serving as Leader in the BF Association headquarters' own city, and a user of “mind reading” who reads opponents' thoughts and next moves from their subtlest reactions. She won't even accept a challenge from anyone without ☆4 or more badges.", quote:"I hate losing, you know."},
+          {name:"Azami", title:"“Sweet Poison”", star:"☆6", meta:["Furegu City","Seductive lady"], desc:"Furegu City's certified BF Gym Leader. A seductive, mysterious adult woman, characterized by courteous, polite formal speech, as if entertaining a guest. She and Misato became BF Leaders at the same time.", quote:"Welcome. ……Oh my, were you already broken?"},
+          {name:"Akari", title:"“Scorching Mirage”", star:"☆7", meta:["Homura City","Shrine maiden lineage","Himari's older sister"], desc:"Homura City's certified BF Gym Leader. The eldest daughter of a shrine-maiden family that has long protected the island's peace, with a strong sense of responsibility and respect for tradition and the family name. A BF genius and a dependable, big-sister type. She worries about her younger sister Himari, who ran away from home.", quote:"Hehe, not bad at all. Let your big sister teach you."},
+          {name:"???", title:"Nino City Gym Leader", star:"Unknown", meta:["Nino City","Identity unknown"], desc:"Nino City's Gym Leader. No one has ever seen them — challengers are always greeted only by a silent gym. The Dotō Region's greatest mystery.", quote:"…………"},
+          {name:"Shiroe", title:"“Phantom of the White Night”", star:"☆8", meta:["Champion","Wandering Battle Fucker"], desc:"The reigning Champion at the top of the Dotō Region. A wandering Battle Fucker with striking black-and-white asymmetric hair and black-and-red heterochromatic eyes. She waits for challengers in the Championship final.", quote:"You can become light — or darkness."},
+          {name:"Nike", title:"Team RF grunt", star:"Betting-match opponent", meta:["Snaggletooth","Fuck King"], desc:"A blond hair-over-eyes girl who is always grinning, her snaggletooth peeking out. She makes money at Fuck King and challenges men holding rare cards to betting matches. A little-devil type skilled at seduction.", quote:"It's fine~♡ Just try feeling good a little bit♡"},
+          {name:"Nururi", title:"Team RF executive", star:"☆2", meta:["Lotion research","Mizuno City"], desc:"A Team RF executive barricaded in Mizuno City's Lotion Museum. A self-proclaimed genius researcher obsessed with lotion research. Her translucent, pale aqua twin-tails resemble slime. Arrogant and conceited, but quick to slip up — a lovable goof.", quote:"Nuru-fufu. Lady Nururi's lotion feels good, doesn't it?"},
+          {name:"Lovely", title:"“She Who Gives Birth to Love”", star:"☆4", meta:["Team RF executive","Owner of “Love Nest”"], desc:"A Team RF executive who, on the surface, runs Leaf City's popular brothel “Love Nest” as its kind-hearted owner. Overflowing with enveloping maternal warmth, a saint-like woman who treats everyone gently and lovingly.", quote:"Oh my, ufufu. Good boy, good boy."},
+          {name:"???", title:"Team RF Boss", star:"Unknown", meta:["Identity unknown"], desc:"The boss who leads Team RF. Neither their identity nor their whereabouts are known to anyone.", quote:"…………"},
+          {name:"Himari", title:"Akari's younger sister", star:"In training", meta:["Height 150cm","Junior type"], desc:"Born into Homura City's shrine-maiden family, but she hated being bound by tradition and left the island — Akari's younger sister. Bright, energetic, and affectionate with everyone like an eager junior. She respects her sister's skill more than anyone and is training across the Dotō Region to surpass her one day.", quote:"Thinking comes later! Himari's style is to clash first!"},
+          {name:"Rifu", title:"Rock City reformist", star:"☆0", meta:["Punk rocker","Purple hair & leather jacket"], desc:"A punk rocker representing Rock City's “reformist” faction. A purple-haired beauty in a leather jacket who lives lightly, by the vibe of the moment.", quote:"Clinging to the old ways is exactly why this town is rusting away."},
+          {name:"Chie", title:"Rock City preservationist", star:"☆0", meta:["Kimono beauty","Researcher type"], desc:"Rock City's “preservationist.” An old-fashioned kimono beauty with long black hair and a somewhat teacher-like, admonishing tone. A stickler who tries to preserve the town's history and culture.", quote:"Tradition has weight. Those who don't know that weight have no right to speak of this town's future."},
+          {name:"Kainya", title:"Mist's troublesome fangirl", star:"On a journey", meta:["Brainy type","Well-bred speech"], desc:"A huge fan of Mist who worships her endlessly — a troublesome fangirl Battle Fucker. On the other hand, she treats men as enemies, and is especially harsh to male travelers. She spits venom in a well-bred tone.", quote:"Why are men all so vulgar? They should learn from Lady Mist."},
+          {name:"Tsumugi", title:"Mountain woman", star:"☆0", meta:["Ikari Mountain","Introverted girl"], desc:"A tall woman who calls out to you on Ikari Mountain. In truth, she is a gloomy, unconfident introvert who is embarrassed by public BF. She isn't strong in battle, but if you stay passive, she may implant abnormal fetishes in you — be careful.", quote:"U-um…… won't you do something lewd with your big sister……?"},
+          {name:"Tsumugu", title:"Tsumugi's younger brother / Male Battle Fucker", star:"☆0", meta:["Tsumugi's brother","Male Battle Fucker"], desc:"Tsumugi's younger brother, and one of the few male Battle Fuckers. Fair-skinned and slender with a cute look, but his BF skills are solid. Timid and unable to speak his mind, he always speaks politely. Through his journey he is slowly growing a stronger core — his goal is “to become a strong man.”", quote:"I-I can fight too… I will become a strong man, I swear."},
+          {name:"Surami", title:"Slime girl", star:"?", meta:["Slime"], desc:"An exceedingly rare slime girl on display at Champ City's “Freak Show Hut.” Apparently she wants to be, so she's left alone. Pessimistic and unconfident — except her self-rating of her own cuteness, which is high.", quote:"It's my fault for being cute, isn't it…"},
+          {name:"Iina", title:"Eldest of the Move Sisters / BF researcher", star:"Eldest sister", meta:["Mirai City","Shady house (adds one move slot)"], desc:"A BF researcher absorbed in her work in a sloppy lab coat. She has absolute confidence in her own BF theory and concoctions. Haughty, speaking in a mix of researcher and ojou-sama tones. She loves money and BF above all.", quote:"……What an interesting specimen you are. Let me record that reaction."},
+          {name:"Niina", title:"Second of the Move Sisters", star:"Second sister", meta:["Furegu City","Fusion house (combines two moves or memos into a new move)","Height 165cm","I-cup"], desc:"A glamorous beauty who always writhes her body, radiating a languid allure. She speaks in a thick, breathy voice, whispering words that slowly erode her partner's mind.", quote:"Aah… that face, I can't resist it… I want to mess you up even more…"},
+          {name:"Miina", title:"Youngest of the Move Sisters", star:"Youngest sister", meta:["Leaf City","Suspicious house (powers up a move by one stage)","Height 155cm","G-cup"], desc:"A baby-faced bookworm with glasses. She has devoured literature on BF from all ages and places, and her knowledge is second to none. Normally quiet and soft-spoken, but when teaching BF she attacks in a whispering voice.", quote:"Shh… be quiet. You're curious about what comes next, aren't you…?"},
+          {name:"Ain", title:"Fuck King devotee", star:"Card traveler", meta:["Mirai City","Game center"], desc:"A traveler completely hooked on the card arcade game “BF King: Fuck King!” An introverted otaku who talks fast and often stumbles over his many thoughts. He only appears at Mirai City's game center.", quote:"N-next time I'll out-read you, I'll out-read you, just watch…!"},
+          {name:"Sonia (Master)", title:"Legendary Battle Fucker", star:"Legendary class", meta:["Real name: Sonia","Master of the protagonist & Mist"], desc:"Master of the protagonist and Mist. A legendary Battle Fucker who once made her name known, a white-haired beauty. She has now left the stage and watches over her disciples' growth.", quote:"Go, both of you. The rest of the answers await you at the journey's end."},
+          {name:"Luna", title:"Twin idol — older sister", star:"BTuber", meta:["BTuve","High twin-tails in bright pink hair"], desc:"The older sister of BTuve's famous BTuber twin idols. Her trademarks are bright pink hair in high twin-tails and a ribbon-and-frill-heavy outfit. She wins fans with a little-devil idol tone that teases them. Together with Sora, she holds streaming battle events at Illumina Studio.", quote:"Everyone — you want to see more of Luna, right?♡"},
+          {name:"Sora", title:"Twin idol — younger sister", star:"BTuber", meta:["BTuve","Low braids in sky-blue hair"], desc:"The younger sister of BTuve's famous BTuber twin idols. She wears her sky-blue hair in low braids and a matching, color-swapped outfit with Luna. Shy and prone to hiding behind her sister, but actually very knowledgeable. Her faint voice is beloved by fans.", quote:"U-um…… thank you for watching Sora……"},
+          {name:"Natsume", title:"BF Academy", star:"Cast", meta:["Kokokara Town"], desc:"Cast member of Kokokara Town's brothel “BF Academy.” A shop where you can earn your first “Memo (move)” in the town of departures.", quote:"Welcome to BF Academy. Which lesson shall we start with today?"},
+          {name:"Sayori", title:"Daycare-san", star:"Cast", meta:["Nino City"], desc:"Cast member of Nino City's brothel “Daycare-san.” She works at a shop that nominally gives BF lessons for beginners.", quote:"Welcome back. I'll raise you carefully and slowly, so relax."},
+          {name:"Kanae", title:"Rock Forge", star:"Cast", meta:["Rock City"], desc:"Cast member of Rock City's brothel “Rock Forge.” The shop's slogan is “We forge your penis!”", quote:"Welcome! I'll forge that penis of yours good and hard here!"},
+          {name:"Shione", title:"Uzumaki Massage", star:"Cast", meta:["Mizuno City"], desc:"Cast member of Mizuno City's massage-style brothel “Uzumaki Massage.” She loosens up your body with a unique, swirl-inspired technique.", quote:"You must be tired. At Uzumaki Massage, I'll loosen you up deep inside."},
+          {name:"Reina", title:"BF TV Station", star:"Cast", meta:["Mirai City"], desc:"Cast member of Mirai City's “BF TV Station.” She works at a brothel that's a TV station in name only.", quote:"Welcome to BF TV Station. Care to appear on tonight's live broadcast?"},
+          {name:"Raika", title:"Juuden Spot", star:"Cast", meta:["Ikazuchi City"], desc:"Cast member of Ikazuchi City's sex facility “Juuden Spot.” Its catchphrase is “Won't you charge your energy?”", quote:"How's your energy? Raika will charge you up plenty♡"},
+          {name:"Gin", title:"Host Club “COLADA Group”", star:"Cast", meta:["Furegu City"], desc:"Cast member of Furegu City's hugely popular host club “COLADA Group.” He works at a rare kind of shop in this world, where men are scarce.", quote:"Glad you came, princess. Tonight, I'll make it the best night of your life."},
+          {name:"Celes", title:"Ouja no Shirushi", star:"Cast", meta:["Champ City"], desc:"Cast member of Champ City's harem-style brothel “Ouja no Shirushi.” The shop sells the feeling of being a king.", quote:"Welcome to Ouja no Shirushi. Your Majesty, whom shall you summon today?"},
+          {name:"Honoka", title:"Lava Rock Hot Spring Village", star:"Cast", meta:["Homura City"], desc:"Cast member of Homura City's “Lava Rock Hot Spring Village.” A popular bathhouse using volcanic geothermal heat, treated in practice as a sex establishment.", quote:"Welcome to Lava Rock Hot Spring Village. Please warm up and take your time."}
+        ]
+      };
+      CHAR_I18N.ko = [
+        {name:"미스트", title:"『거물 사냥꾼(자이언트 킬러)』", star:"항상 한 발 앞", meta:["소꿉친구","라이벌","신장 190cm"], desc:"주인공의 소꿉친구이자 최대의 라이벌. 쿨하고 침착하며, 표정 변화가 적은 느긋한 타입. 여행지에서 자주 만나고, 그때마다 힘겨루기를 제안해 온다. 실력은 언제나 주인공의 한 발 앞을 간다.", quote:"언제든 따라와. 나는 앞에서 기다리고 있을 테니까"},
+        {name:"스이", title:"『강하지만 의지가 약한 여자』", star:"☆1", meta:["록 시티","신인 리더"], desc:"록 시티의 공인 BF 체육관 리더가 된 지 얼마 안 된 신인. 배틀 퍼커로서의 재능은 매우 높지만, 극도로 귀찮아하고 의지가 약하다. 기분 좋은 것은 좋아해서, 한 번 집중하면 놀라운 재능을 발휘하기도.", quote:"진심 내면, 금방 끝나버릴걸?"},
+        {name:"시부키", title:"『말괄량이 거품 공주』", star:"☆2", meta:["미즈노 시티","로션 사용자"], desc:"미즈노 시티 공인 BF 체육관 리더. 밝고 활발해서 누구와도 금방 친해지는 태양 같은 성격. 로션을 이용한 독특한 배틀 스타일은 그녀의 독창성과 장난기에서 태어났다. 마을의 인기인.", quote:"물보라, 올라왔다! 내 격류, 받아낼 수 있어?"},
+        {name:"키루루", title:"『섬광의 발명가』", star:"☆3", meta:["이카즈치 시티","발명가"], desc:"이카즈치 시티 공인 BF 체육관의 젊은 리더. 천재적인 성인용품 발명가로, 자작 아이템을 구사한 트리키한 전법이 특기. 항상 새로운 자극과 발명의 소재를 찾고 있는, 마을의 아이돌 같은 존재.", quote:"지루함은 적이야! 새로운 자극, 줘!"},
+        {name:"사에", title:"『열을 품은 조용한 꽃』", star:"☆4", meta:["리프 시티","재녀"], desc:"리프 시티의 공인 BF 체육관 리더. 어릴 때 리더가 된 재녀로, 평소에는 온화하고, 무엇을 당해도 거의 느끼지 않는 듯한 차분한 반응만 보여서, 도전자의 마음을 꺾는 것으로 유명하다.", quote:"어머나. 강한 잡어였네요"},
+        {name:"미사토", title:"『미래를 내다보는 여왕』", star:"☆5", meta:["미라이 시티","독심술","흰 메시"], desc:"미라이 시티 공인 BF 체육관의 리더. BF 협회 본부가 있는 도시에서 리더를 맡는 실력자로, 상대의 미세한 반응에서 사고와 다음 수를 읽어내는 「독심술」의 사용자. ☆4 이상의 배지를 가진 자가 아니면 도전조차 인정하지 않는다.", quote:"나, 지는 거 싫어해"},
+        {name:"아자미", title:"『달콤한 독』", star:"☆6", meta:["프레그 시티","요염한 숙녀"], desc:"프레그 시티 공인 BF 체육관 리더. 요염하고 미스터리어스한 어른 여성으로, 손님을 대접하듯 정중한 경어가 특징. 미사토와는 BF 리더 동기.", quote:"어서 오세요. ……어머, 벌써 망가져 있었어?"},
+        {name:"아카리", title:"『작열의 신기루』", star:"☆7", meta:["호무라 시티","무녀 가문","히마리의 언니"], desc:"호무라 시티 공인 BF 체육관 리더. 섬의 안녕을 지켜 온 무녀 가문의 장녀로, 전통과 가문을 중시하는 책임감 강한 성격. BF의 천재라 불리는 실력자로, 잘 챙겨 주는 언니 타입. 집을 뛰쳐나간 여동생 히마리를 걱정하고 있다.", quote:"후후, 제법이네. 언니가 가르쳐 줄게"},
+        {name:"???", title:"니노 시티 체육관 리더", star:"불명", meta:["니노 시티","정체불명"], desc:"니노 시티의 체육관 리더. 그 모습을 본 자는 없고, 도전자를 맞이하는 것은 언제나 정적에 잠긴 체육관뿐. 도토 지방 최대의 수수께끼.", quote:"…………"},
+        {name:"시로에", title:"『하얀 밤의 환영』", star:"☆8", meta:["챔피언","떠돌이 배틀 퍼커"], desc:"도토 지방의 정점에 선 현 챔피언. 백과 흑의 비대칭 컬러 머리와 흑과 적의 오드아이가 인상적인, 떠돌이 배틀 퍼커. 챔피언십 결승에서 도전자를 기다리고 있다.", quote:"너는, 빛도 될 수 있고 어둠도 될 수 있어"},
+        {name:"니케", title:"RF단 말단", star:"내기 승부의 상대", meta:["덧니","퍽킹"], desc:"항상 히죽거리는, 덧니가 살짝 보이는 금발의 눈가림 머리. 퍽킹으로 돈을 벌고 있으며, 레어 카드를 가진 남성에게 내기 승부를 걸어 온다. 유혹이 특기인 소악마 타입.", quote:"괜찮아~♡ 시험 삼아 조금만 기분 좋아져 보자♡"},
+        {name:"누루리", title:"RF단 간부", star:"☆2", meta:["로션 연구","미즈노 시티"], desc:"미즈노 시티의 로션 자료관에 틀어박힌 RF단의 간부. 로션 연구에 몰두하는, 자칭 천재 연구자. 점액처럼 반투명한 연한 하늘색 트윈테일이 특징. 자신만만하고 거만하지만 금방 허점이 드러나는, 바보 같지만 미워할 수 없는 성격.", quote:"누루후후. 누루리 님의 로션, 기분 좋지?"},
+        {name:"러블리", title:"『사랑을 낳는 자』", star:"☆4", meta:["RF단 간부","「사랑의 둥지」 주인"], desc:"RF단의 간부이며, 표면적으로는 리프 시티에서 인기 있는 풍속점 「사랑의 둥지」를 경영하는 마음씨 좋은 주인. 감싸는 듯한 모성이 넘치고, 누구에게나 상냥하고 애정 깊게 대하는 성모 같은 여성.", quote:"어머나, 우후후. 착한 아이, 착한 아이"},
+        {name:"???", title:"RF단 보스", star:"불명", meta:["정체불명"], desc:"RF단을 이끄는 보스. 그 정체도 행방도, 아무도 모른다.", quote:"…………"},
+        {name:"히마리", title:"아카리의 여동생", star:"무사 수행 중", meta:["신장 150cm","후배 기질"], desc:"호무라 시티의 무녀 가문에서 태어났지만, 전통에 얽매이는 것을 싫어해 섬을 뛰쳐나간, 아카리의 여동생. 밝고 활발해서 누구에게나 잘 따르는 후배 기질. 언니의 실력을 누구보다 인정하고, 언젠가 넘어서기 위해 도토 지방을 무사 수행 중이다.", quote:"생각은 나중! 우선 부딪혀 보는 게 히마리 스타일입니다!"},
+        {name:"리프", title:"록 시티 혁신파", star:"☆0", meta:["펑크 로커","보라 머리 가죽 재킷"], desc:"록 시티의 「혁신파」를 대표하는 펑크 로커. 가벼운 순간의 분위기로 살아가는, 보라 머리의 가죽 재킷 미인.", quote:"옛 틀에 매달려 있으니까, 이 마을은 녹슬어 가는 거야"},
+        {name:"치에", title:"록 시티 유지파", star:"☆0", meta:["기모노 미인","연구자 타입"], desc:"록 시티의 「유지파」. 고풍스럽고, 어딘가 교사 같은 훈계조의 흑발 롱 기모노 미인. 마을의 역사와 문화를 유지하려는 완고한 사람.", quote:"전통이란 무게다. 그 무게를 모르는 자에게, 이 마을의 미래를 논할 자격은 없어"},
+        {name:"카이냐", title:"미스트의 골칫거리 팬", star:"여행 도중", meta:["두뇌파","상류층 말투"], desc:"미스트의 열렬한 팬으로, 그녀를 숭배해 마지않는 골칫거리 팬인 배틀 퍼커. 한편으로 남자는 적대시하고 있어, 특히 남성 여행자에게는 매섭다. 상류층 말투로 독설을 뱉는다.", quote:"남자란, 어째서 이렇게 천박할까. 미스트 님을 본받았으면 좋겠어"},
+        {name:"츠무기", title:"산 여자", star:"☆0", meta:["이카리 마운틴","음침한 여자"], desc:"이카리 마운틴에서 말을 걸어 오는, 키 큰 여성. 그 정체는, 사람들 앞에서의 BF가 부끄러운 음침하고 자신감 없는 음침녀. 배틀은 강하지 않지만, 수동적으로 있으면 비정상적인 성벽을 심어 버리니 요주의.", quote:"저, 저기…… 언니랑, 야한 거 하지 않을래……?"},
+        {name:"츠무구", title:"츠무기의 남동생 / 남성 배틀 퍼커", star:"☆0", meta:["츠무기의 남동생","남성 배틀 퍼커"], desc:"츠무기의 남동생으로, 몇 안 되는 남성 배틀 퍼커. 하얀 피부에 가냘픈 귀여운 외모지만, BF 실력은 확실하다. 솔직히 말하지 못하는 소심한 성격으로, 항상 존댓말을 쓴다. 여행 속에서 조금씩 마음의 강함을 키워 가고 있으며, 『강한 남자가 되는 것』이 목표.", quote:"저, 저도 싸울 수 있어요… 입니다. 강한 남자가, 되어 보이겠습니다"},
+        {name:"스라미", title:"슬라임 소녀", star:"?", meta:["슬라임"], desc:"챔프 시티의 『구경거리 오두막』에서 구경거리가 되고 있는, 세상에 드문 슬라임 소녀. 본인이 원하고 있어서 방치되고 있는 듯. 비관적이고 자신감이 없지만, 자신의 귀여움에 대한 자기 평가만은 높다.", quote:"제가 귀여운 게 나쁜 거죠…"},
+        {name:"이이나", title:"기술 세 자매·장녀 / BF 연구자", star:"세 자매·장녀", meta:["미라이 시티","수상한 집(기술 슬롯을 하나 늘려 준다)"], desc:"헐렁한 백의를 입고 연구에 몰두하는 BF 연구자. 자신의 BF 이론과 조제약에 절대적인 자신감을 가진다. 연구자 말투에 아가씨 말투로 거만하다. 돈과 BF를 무엇보다 사랑한다.", quote:"……흥미로운 검체네요. 그 반응, 기록하게 해 주세요"},
+        {name:"니이나", title:"기술 세 자매·차녀", star:"세 자매·차녀", meta:["프레그 시티","합체한 집(기술이나 메모 두 개를 조합해 새로운 기술을 만들어 준다)","신장 165cm","I컵"], desc:"항상 몸을 비틀며 나른한 색향을 풍기는 글래머러스한 미녀. 모든 말에 한숨이 섞인 끈적한 말투로, 상대의 정신을 서서히 침식하는 듯한 말을 속삭인다.", quote:"아앙… 그 얼굴, 참을 수 없어… 더, 엉망으로 만들어 주고 싶어…"},
+        {name:"미이나", title:"기술 세 자매·삼녀", star:"세 자매·삼녀", meta:["리프 시티","괴상한 집(기술을 한 단계 위로 강화해 준다)","신장 155cm","G컵"], desc:"안경을 쓴 동안의 책벌레. BF에 관한 고금동서의 문헌을 섭렵하고 있어, 지식만이라면 누구에게도 지지 않는다. 평소에는 조용하고 작은 목소리지만, BF를 가르칠 때는 속삭이는 듯한 목소리로 몰아붙인다.", quote:"쉿… 조용히. 이 다음이, 궁금하시죠…?"},
+        {name:"아인", title:"퍽킹의 열렬한 팔로워", star:"카드 여행자", meta:["미라이 시티","게임 센터"], desc:"카드 아케이드 게임 「BF 왕자 퍽킹!」에 푹 빠진 여행자. 음침한 오타쿠로 말이 빠르고, 하고 싶은 말이 너무 많아 말이 자주 막힌다. 미라이 시티의 게임 센터에만 출몰한다.", quote:"다, 다음에야말로 읽어 이긴다, 읽어 이길 거야…!"},
+        {name:"소니아 (스승)", title:"전설의 배틀 퍼커", star:"전설급", meta:["본명 소니아","주인공과 미스트의 스승"], desc:"주인공과 미스트의 스승. 한때 이름을 떨친 전설의 배틀 퍼커로, 백발의 미인. 지금은 표무대를 떠나, 제자들의 성장을 지켜보고 있다.", quote:"가거라, 둘 다. 나머지 답은, 여행의 끝에서 찾아내렴"},
+        {name:"루나", title:"쌍둥이 아이돌·언니", star:"BTuber", meta:["BTuve","밝은 핑크 머리의 높은 트윈테일"], desc:"BTuve의 유명 BTuber 쌍둥이 아이돌의 언니. 밝은 핑크 머리를 높은 위치에서 트윈테일로 묶고, 리본과 프릴이 많은 의상이 트레이드마크. 소악마처럼 팬을 자극하는 아이돌 말투로 인기를 모은다. 소라와 함께 일루미나 스튜디오에서 방송 대결 이벤트를 개최한다.", quote:"얘들아, 루나를, 더 보고 싶지?♡"},
+        {name:"소라", title:"쌍둥이 아이돌·여동생", star:"BTuber", meta:["BTuve","하늘색 머리의 낮은 양갈래"], desc:"BTuve의 유명 BTuber 쌍둥이 아이돌의 여동생. 하늘색 머리를 낮은 위치에서 양갈래로 묶고, 루나와 같은 디자인의 색만 다른 의상을 입고 있다. 소심해서 언니 뒤에 숨기 일쑤지만, 사실 지식이 풍부하다. 가느다란 목소리가 팬들의 인기를 모으고 있다.", quote:"저, 저기…… 소라를 봐 줘서, 고마워……"},
+        {name:"나츠메", title:"BF 아카데미", star:"캐스트", meta:["코코카라 타운"], desc:"코코카라 타운의 풍속점 「BF 아카데미」의 캐스트. 출발의 마을에서, 첫 「메모(기술)」를 얻을 수 있는 가게.", quote:"어서 오세요, BF 아카데미에 잘 오셨어요. 오늘은 어떤 레슨부터 시작할까?"},
+        {name:"사요리", title:"육아소", star:"캐스트", meta:["니노 시티"], desc:"니노 시티의 풍속점 「육아소」의 캐스트. 초보자를 위해 BF 레슨을 해 준다는 명목의 가게에서 일하고 있다.", quote:"어서 와. 소중히, 천천히 키워 줄 테니까, 안심해"},
+        {name:"카나에", title:"록 대장간", star:"캐스트", meta:["록 시티"], desc:"록 시티의 풍속점 「록 대장간」의 캐스트. 가게의 캐치프레이즈는 『페니스, 단련합니다!』.", quote:"어서 와! 네 페니스, 여기서 단단히 단련해 줄게!"},
+        {name:"시오네", title:"소용돌이 마사지", star:"캐스트", meta:["미즈노 시티"], desc:"미즈노 시티의 마사지계 풍속점 「소용돌이 마사지」의 캐스트. 소용돌이를 본뜬 독특한 손기술로 몸을 풀어 준다.", quote:"수고하셨어요. 소용돌이 마사지로, 속까지 풀어 드릴게요"},
+        {name:"레이나", title:"BF TV국", star:"캐스트", meta:["미라이 시티"], desc:"미라이 시티의 「BF TV국」의 캐스트. TV국이란 이름뿐인 풍속점에서 일하고 있다.", quote:"BF TV국에 잘 왔어. 오늘 밤 생방송, 출연해 보지 않을래?"},
+        {name:"라이카", title:"충전 스팟", star:"캐스트", meta:["이카즈치 시티"], desc:"이카즈치 시티의 풍속 시설 「충전 스팟」의 캐스트. 캐치프레이즈는 『당신의 에너지 충전하지 않을래?』.", quote:"에너지, 충분해? 라이카가 듬뿍 충전해 줄게♡"},
+        {name:"긴", title:"호스트 『COLADA Group』", star:"캐스트", meta:["프레그 시티"], desc:"프레그 시티의 인기 호스트점 『COLADA Group』의 캐스트. 남성이 적은 이 세계에서는 드문 가게에서 일하는 호스트.", quote:"잘 왔어, 공주. 오늘 밤은 내가 최고의 밤으로 만들어 줄게"},
+        {name:"세레스", title:"왕의 증표", star:"캐스트", meta:["챔프 시티"], desc:"챔프 시티의 하렘계 풍속점 「왕의 증표」의 캐스트. 왕이 된 기분을 맛볼 수 있는 것이 매력인 가게.", quote:"어서 오세요, 왕의 증표에. 왕님, 오늘은 누구를 부르시겠어요?"},
+        {name:"호노카", title:"용암석 온천향", star:"캐스트", meta:["호무라 시티"], desc:"호무라 시티의 「용암석 온천향」의 캐스트. 화산 유래의 지열을 살린 인기 온욕으로, 실질적인 풍속으로 취급되고 있다.", quote:"어서 오세요, 용암석 온천향에. 천천히 몸을 녹이고 가세요"}
+      ];
+      CHAR_I18N.zh = [
+        {name:"米斯特", title:"“巨人杀手”", star:"总是领先一步", meta:["青梅竹马","劲敌","身高190cm"], desc:"主人公的青梅竹马兼最大的劲敌。冷静沉着，表情变化很少，是个温和的人。旅途中经常相遇，每次都会提出较量一番。其实力总是比主人公领先一步。", quote:"随时追上来吧。我在前面等着你"},
+        {name:"丝伊", title:"“很强但意志薄弱的女人”", star:"☆1", meta:["洛克市","新人馆主"], desc:"刚就任洛克市公认BF道馆馆主的新人。作为Battle Fucker的天赋极高，但极度怕麻烦、意志薄弱。喜欢舒服的事，一旦集中注意力，有时能发挥出惊人的天赋。", quote:"要是认真起来，很快就会结束的啦？"},
+        {name:"汐吹", title:"“冒失的泡沫公主”", star:"☆2", meta:["水野市","润滑液使用者"], desc:"水野市公认BF道馆馆主。开朗活泼，能很快和任何人打成一片，是太阳般的性格。她使用润滑液的独特战斗风格，源于她的独创性和玩心。是城里的人气王。", quote:"飞沫，溅起来了！我的激流，你接得住吗？"},
+        {name:"绮露露", title:"“闪光发明家”", star:"☆3", meta:["伊卡兹奇市","发明家"], desc:"伊卡兹奇市公认BF道馆的年轻馆主。天才的成人用品发明家，擅长运用自制道具的 tricky 战法。一直在寻找新的刺激和发明灵感，是城里的偶像级人物。", quote:"无聊是敌人！给我点新刺激！"},
+        {name:"佐惠", title:"“蕴藏热情的静谧之花”", star:"☆4", meta:["利夫市","才女"], desc:"利夫市的公认BF道馆馆主。年纪轻轻就就任馆主的才女，平时待人温和，无论被做什么都几乎只表现出平静的反应，仿佛什么都感觉不到，因此以击碎挑战者的心而闻名。", quote:"哎呀哎呀。是个很强的杂鱼呢"},
+        {name:"美里", title:"“看透未来的女王”", star:"☆5", meta:["未来市","读心术","白色挑染"], desc:"未来市公认BF道馆的馆主。在BF协会总部所在城市担任馆主的实力者，是能从对手细微反应中读出其思考与下一步的“读心术”使用者。没有☆4以上徽章的人，她连挑战都不认可。", quote:"我这个人，讨厌输"},
+        {name:"阿扎米", title:"“甜蜜的毒”", star:"☆6", meta:["弗雷格市","妖艳淑女"], desc:"弗雷格市公认BF道馆馆主。妖艳而神秘的成年女性，特征是像招待客人一样殷勤礼貌的敬语。与美里是BF馆主的同期。", quote:"欢迎光临。……哎呀，已经坏掉了吗？"},
+        {name:"阿卡莉", title:"“灼热的幻影”", star:"☆7", meta:["霍姆拉市","巫女世家","希玛莉的姐姐"], desc:"霍姆拉市公认BF道馆馆主。长年守护岛屿安宁的巫女世家的长女，重视传统与家名，责任感很强。被称为BF天才的实力者，是可靠的大姐姐类型。她一直牵挂着离家出走的妹妹希玛莉。", quote:"呵呵，还挺能干的嘛。让姐姐来教教你吧"},
+        {name:"???", title:"尼诺市道馆馆主", star:"不明", meta:["尼诺市","身份不明"], desc:"尼诺市的道馆馆主。从未有人见过其身影，迎接挑战者的永远只有寂静的道馆。是多托地区最大的谜团。", quote:"…………"},
+        {name:"希罗艾", title:"“白夜的幻影”", star:"☆8", meta:["冠军","流浪的Battle Fucker"], desc:"站在多托地区顶点的现任冠军。黑白不对称发色与黑红异色瞳令人印象深刻的流浪Battle Fucker。在锦标赛决赛中等待着挑战者。", quote:"你既可以成为光，也可以成为暗"},
+        {name:"尼凯", title:"RF团喽啰", star:"赌局对手", meta:["虎牙","Fuck King"], desc:"总是笑嘻嘻的金发遮眼少女，虎牙若隐若现。靠Fuck King赚钱，会向持有稀有卡的男性提出赌局。擅长诱惑的小恶魔类型。", quote:"没关系的啦～♡ 先试着稍微舒服一下嘛♡"},
+        {name:"努鲁莉", title:"RF团干部", star:"☆2", meta:["润滑液研究","水野市"], desc:"盘踞在水野市润滑液资料馆的RF团干部。沉迷于润滑液研究的自称天才研究者。像黏液一样半透明的淡水蓝色双马尾是她的特征。自信高傲却很快露馅，是个笨拙又讨人喜欢的性格。", quote:"奴噜呼呼。努鲁莉大人的润滑液，很舒服吧？"},
+        {name:"拉芙莉", title:"“孕育爱之人”", star:"☆4", meta:["RF团干部","“爱巢”店主"], desc:"RF团的干部，表面上是在利夫市经营人气风俗店“爱巢”的善良店主。充满包容的母性，像圣母一样温柔而深情地对待每一个人。", quote:"哎呀哎呀，呵呵。好孩子，好孩子"},
+        {name:"???", title:"RF团老大", star:"不明", meta:["身份不明"], desc:"统领RF团的老大。其身份与行踪，无人知晓。", quote:"…………"},
+        {name:"希玛莉", title:"阿卡莉的妹妹", star:"武者修行中", meta:["身高150cm","后辈气质"], desc:"出生于霍姆拉市的巫女世家，但讨厌被传统束缚而离岛出走，是阿卡莉的妹妹。开朗活泼，对谁都很亲近，是后辈气质。比任何人都认可姐姐的实力，正在多托地区进行武者修行，以期有朝一日超越姐姐。", quote:"思考留到以后！先撞上去试试，就是希玛莉的风格！"},
+        {name:"莉芙", title:"洛克市革新派", star:"☆0", meta:["朋克摇滚歌手","紫发皮夹克"], desc:"代表洛克市“革新派”的朋克摇滚歌手。随性地凭当下兴致生活的紫发皮夹克美人。", quote:"就是因为死抱着旧规矩不放，这座城市才会生锈的"},
+        {name:"千惠", title:"洛克市维护派", star:"☆0", meta:["和服美人","研究者类型"], desc:"洛克市的“维护派”。古风的黑长发和服美人，说话带着几分教师式的训诫口吻。是试图维护城镇历史与文化的顽固派。", quote:"传统是有分量的。不懂这份分量的人，没有资格谈论这座城市的未来"},
+        {name:"凯尼亚", title:"米斯特的麻烦粉丝", star:"旅途中", meta:["头脑派","教养良好的口吻"], desc:"米斯特的忠实粉丝，崇拜她到无以复加的麻烦型粉丝Battle Fucker。另一方面，她将男性视为敌人，对男性旅行者尤其刻薄。用教养良好的口吻吐出毒舌。", quote:"男人为什么都这么浅薄呢。真希望他们向米斯特大人学习"},
+        {name:"纺希", title:"山女", star:"☆0", meta:["伊卡里山","阴角少女"], desc:"在伊卡里山向你搭话的高个子女性。她的真面目是：对在人前进行BF感到害羞、阴沉而缺乏自信的阴角少女。战斗并不强，但若一直被动，就可能被植入异常的性癖，务必小心。", quote:"那、那个……要不要和姐姐，做点色色的事……？"},
+        {name:"纺吾", title:"纺希的弟弟／男性Battle Fucker", star:"☆0", meta:["纺希的弟弟","男性Battle Fucker"], desc:"纺希的弟弟，是为数不多的男性Battle Fucker。肤色白皙、身材纤细、外表可爱，但BF的本事扎实。性格怯懦，说不出心里话，总是使用敬语。在旅途中逐渐培养出坚强的内心，目标是“成为坚强的男人”。", quote:"我、我也能战斗的…的。我会成为坚强的男人，给你们看"},
+        {name:"史拉米", title:"史莱姆娘", star:"？", meta:["史莱姆"], desc:"在冠军市的“展览小屋”被展览的、世间罕见的史莱姆娘。据说本人乐意如此，所以就被放任不管了。悲观而缺乏自信，但唯独对自己可爱程度的自我评价很高。", quote:"都怪我太可爱了呢…"},
+        {name:"伊娜", title:"技能三姐妹·长女／BF研究者", star:"三姐妹·长女", meta:["未来市","可疑之家（会为你增加一个技能栏）"], desc:"穿着邋遢白大褂、埋头研究的BF研究者。对自己的BF理论和调配药物有绝对的自信。说话带着研究者腔调和大小姐腔调，高高在上。比什么都更爱钱和BF。", quote:"……真是个有趣的样本呢。那个反应，请让我记录下来"},
+        {name:"妮娜", title:"技能三姐妹·次女", star:"三姐妹·次女", meta:["弗雷格市","合体之家（将两个技能或备忘录组合成新技能）","身高165cm","I罩杯"], desc:"总是扭动身体、散发慵懒魅惑气息的丰满美女。说话黏腻，每句话都混着叹息，低语着仿佛能慢慢侵蚀对方精神的话语。", quote:"啊啊…那个表情，让人受不了…真想把你弄得更乱七八糟…"},
+        {name:"米娜", title:"技能三姐妹·三女", star:"三姐妹·三女", meta:["利夫市","怪异之家（将技能强化一个阶段）","身高155cm","G罩杯"], desc:"戴眼镜的娃娃脸书虫。读遍了古今中外关于BF的文献，单论知识无人能敌。平时安静、声音很小，但教人BF时，会用耳语般的声音责备对方。", quote:"嘘…请安静。这个的后续，你很在意吧…？"},
+        {name:"阿因", title:"Fuck King的狂热追随者", star:"卡片旅行者", meta:["未来市","游戏中心"], desc:"彻底沉迷于卡片街机游戏《BF王者 Fuck King！》的旅行者。阴角宅男，语速很快，想说的话太多，经常卡壳。只在未来市的游戏中心出没。", quote:"下、下次一定读赢你，一定读赢你给我看…！"},
+        {name:"索尼娅（师父）", title:"传说中的Battle Fucker", star:"传说级", meta:["本名索尼娅","主人公与米斯特的师父"], desc:"主人公与米斯特的师父。曾经声名远扬的传说级Battle Fucker，白发美人。如今已离开舞台，守望着弟子们的成长。", quote:"去吧，你们两个。剩下的答案，去旅途的前方寻找吧"},
+        {name:"露娜", title:"双子偶像·姐姐", star:"BTuber", meta:["BTuve","亮粉色头发的高双马尾"], desc:"BTuve著名BTuber双子偶像的姐姐。亮粉色头发扎成高双马尾，满是蝴蝶结与荷叶边的服装是她的标志。她以小恶魔般煽动粉丝的偶像口吻赢得人气。与索拉一起在伊鲁米娜工作室举办直播对决活动。", quote:"大家——想多看看露娜，对吧？♡"},
+        {name:"索拉", title:"双子偶像·妹妹", star:"BTuber", meta:["BTuve","天蓝色头发的低双辫"], desc:"BTuve著名BTuber双子偶像的妹妹。天蓝色头发在低处扎成双辫，穿着与露娜同款不同色的服装。性格内向，总爱躲在姐姐身后，但其实知识丰富。她细弱的声音深受粉丝喜爱。", quote:"那、那个……谢谢你，看着索拉……"},
+        {name:"夏目", title:"BF学园", star:"演员", meta:["可可卡拉镇"], desc:"可可卡拉镇风俗店“BF学园”的演员。在启程之镇，能获得第一份“备忘录（技能）”的店。", quote:"欢迎光临BF学园。今天从哪节课开始呢？"},
+        {name:"小夜莉", title:"育婴屋", star:"演员", meta:["尼诺市"], desc:"尼诺市风俗店“育婴屋”的演员。在一家名义上为初学者提供BF课程的店里工作。", quote:"欢迎回来。我会珍惜地、慢慢地培育你，放心吧"},
+        {name:"叶奈", title:"洛克锻冶屋", star:"演员", meta:["洛克市"], desc:"洛克市风俗店“洛克锻冶屋”的演员。店的宣传语是“阴茎，包在我身上锻造！”。", quote:"欢迎！你的阴茎，就在这里好好锻造一番吧！"},
+        {name:"汐音", title:"漩涡按摩", star:"演员", meta:["水野市"], desc:"水野市按摩系风俗店“漩涡按摩”的演员。用模仿漩涡的独特手法为你放松身体。", quote:"辛苦了。在漩涡按摩，我会为你放松到深处哦"},
+        {name:"蕾娜", title:"BFTV局", star:"演员", meta:["未来市"], desc:"未来市“BFTV局”的演员。在一家徒有电视台之名的风俗店工作。", quote:"欢迎来到BFTV局。今晚的直播，要不要出演一下？"},
+        {name:"莱卡", title:"充电点", star:"演员", meta:["伊卡兹奇市"], desc:"伊卡兹奇市风俗设施“充电点”的演员。宣传语是“要不要给你的能量充电？”。", quote:"能量够吗？莱卡会给你充满哦♡"},
+        {name:"银", title:"男公关『COLADA Group』", star:"演员", meta:["弗雷格市"], desc:"弗雷格市超人气男公关店『COLADA Group』的演员。在这个男性稀少的世界里，在一家罕见的店里工作的男公关。", quote:"你来了啊，公主。今晚就由我来给你最棒的一夜吧"},
+        {name:"赛蕾丝", title:"王者之印", star:"演员", meta:["冠军市"], desc:"冠军市后宫系风俗店“王者之印”的演员。主打能体验国王般的感觉。", quote:"欢迎来到王者之印。陛下，今天要召见谁呢？"},
+        {name:"穗香", title:"熔岩温泉乡", star:"演员", meta:["霍姆拉市"], desc:"霍姆拉市“熔岩温泉乡”的演员。利用火山地热的人气温泉浴场，实际上被当作风俗场所经营。", quote:"欢迎光临熔岩温泉乡。请慢慢泡，暖暖身子吧"}
+      ];
+
+      /* ---------- L10N bridge used by the renderers ---------- */
+      var curLang = "ja";
+      window.L10N = {
+        t: function(k){
+          var ui = I18N_UI[curLang] || I18N_UI.ja;
+          return (ui && ui[k] != null) ? ui[k] : (I18N_UI.ja[k] || "");
+        },
+        groupLabel: function(id){
+          if (curLang === "ja"){
+            for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i].id === id) return GROUPS[i].label;
+            return id;
+          }
+          var m = GROUPS_I18N[curLang];
+          return (m && m[id]) ? m[id] : id;
+        },
+        city: function(raw, i){
+          if (curLang === "ja") return raw;
+          var o = (CITIES_I18N[curLang] || [])[i];
+          if (!o) return raw;
+          return {name:o.name, emoji:raw.emoji, route:raw.route, ac:raw.ac, leader:o.leader, note:o.note};
+        },
+        char: function(raw, idx){
+          if (curLang === "ja") return raw;
+          var o = (CHAR_I18N[curLang] || [])[idx];
+          if (!o) return raw;
+          var c = {};
+          for (var k in raw) c[k] = raw[k];
+          if (o.name) c.name = o.name;
+          if (o.title) c.title = o.title;
+          if (o.star) c.star = o.star;
+          if (o.meta) c.meta = o.meta;
+          if (o.desc) c.desc = o.desc;
+          if (o.quote) c.quote = o.quote;
+          return c;
+        }
+      };
+
+      function applyStatic(lang){
+        var ui = I18N_UI[lang] || I18N_UI.ja;
+        document.documentElement.lang = ui.htmlLang;
+        document.title = ui.title;
+        document.querySelectorAll("[data-i18n]").forEach(function(el){
+          var k = el.getAttribute("data-i18n");
+          if (ui[k] != null) el.textContent = ui[k];
+        });
+        document.querySelectorAll("[data-i18n-html]").forEach(function(el){
+          var k = el.getAttribute("data-i18n-html");
+          if (ui[k] != null) el.innerHTML = ui[k];
+        });
+        var lbl = document.getElementById("langChangeLabel");
+        if (lbl) lbl.textContent = ui.langLabel;
+        var mapImg = document.getElementById("worldMapImg");
+        if (mapImg){
+          var mapSrc = {ja:"assets/world-map.jpg", en:"assets/world-map-en.jpg", ko:"assets/world-map-ko.jpg", zh:"assets/world-map-zh.jpg"}[lang] || "assets/world-map.jpg";
+          if (mapImg.getAttribute("src") !== mapSrc){
+            mapImg.setAttribute("src", mapSrc);
+            if (lang === "ja"){ mapImg.setAttribute("width", "1104"); mapImg.setAttribute("height", "846"); }
+            else { mapImg.setAttribute("width", "1824"); mapImg.setAttribute("height", "1376"); }
+          }
+        }
+      }
+
+      function setLanguage(lang){
+        if (!I18N_UI[lang]) lang = "ja";
+        curLang = lang;
+        document.body.setAttribute("data-lang", lang);
+        applyStatic(lang);
+        if (typeof renderCities === "function") renderCities();
+        if (typeof renderChars === "function") renderChars();
+        if (typeof buildFilters === "function") buildFilters();
+        if (typeof applyFilter === "function") applyFilter("all");
+        document.querySelectorAll("#charGrid .reveal, #cityGrid .reveal, #filters .reveal").forEach(function(el){ el.classList.add("in"); });
+      }
+
+      /* ---------- gate wiring ---------- */
+      (function(){
+        var gate = document.getElementById("langGate");
+        function closeGate(){ if (gate) gate.classList.add("hidden"); document.body.classList.remove("gate-open"); }
+        function openGate(){ if (gate) gate.classList.remove("hidden"); document.body.classList.add("gate-open"); window.scrollTo(0, 0); }
+        document.querySelectorAll("[data-lang-choice]").forEach(function(btn){
+          btn.addEventListener("click", function(){
+            setLanguage(btn.getAttribute("data-lang-choice"));
+            closeGate();
+          });
+        });
+        var changeBtn = document.getElementById("langChangeBtn");
+        if (changeBtn) changeBtn.addEventListener("click", openGate);
+      })();
+    </script>
+  </body>
+</html>
